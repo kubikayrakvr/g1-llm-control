@@ -1,0 +1,4 @@
+mujoco==4.1.0
+pyzmq==27.3.0
+msgpack==1.2.4
+numpy==2.4.6

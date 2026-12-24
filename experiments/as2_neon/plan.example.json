@@ -1,0 +1,27 @@
+{
+  "obstacle_button": [
+    "experiments/as2_start_policies/obstacle_button/p1/policy.py",
+    "experiments/as2_start_policies/obstacle_button/p0/policy.py",
+    "experiments/as2_start_policies/obstacle_button/p2/policy.py"
+  ],
+  "box_push": [
+    "experiments/as2_start_policies/box_push/p1/policy.py",
+    "experiments/as2_start_policies/box_push/p2/policy.py",
+    "experiments/as2_start_policies/box_push/p0/policy.py"
+  ],
+  "narrow_gate_button": [
+    "experiments/as2_start_policies/narrow_gate_button/p0/policy.py",
+    "experiments/as2_start_policies/narrow_gate_button/p1/policy.py",
+    "experiments/as2_start_policies/narrow_gate_button/p2/policy.py"
+  ],
+  "low_shelf_button": [
+    "experiments/as2_start_policies/low_shelf_button/p3/policy.py",
+    "experiments/as2_start_policies/low_shelf_button/p4/policy.py",
+    "experiments/as2_start_policies/low_shelf_button/p0/policy.py"
+  ],
+  "push_then_press": [
+    "experiments/as2_start_policies/push_then_press/p0/policy.py",
+    "experiments/as2_start_policies/push_then_press/p3/policy.py",
+    "experiments/as2_start_policies/push_then_press/p4/policy.py"
+  ]
+}

@@ -1,0 +1,2397 @@
+{
+ "target": "box_push",
+ "lessons": [
+  {
+   "id": "M20",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When walking toward a stopping pose, staging point, or something to touch near something to avoid at >= 0.40 m/s, where post-stop coasting (0.13-0.58 m over 0.8-2.5 s) carries the base, feet, or arms into contact if braking waits for current position or a short (< ~0.25 s) lookahead.",
+   "fix": "Drop walking speed to near the minimum (~0.40-0.42 m/s) well before (~0.8-1.0 m from) the stopping zone (and finish large heading turns > ~0.35 rad in place before closing inside ~0.5 m). Run a continuous, high-priority predictive braking and obstacle-clearance check using a velocity-projected stop position\u2014typically 0.30-0.75 s ahead along velocity/inward normal (or a nonlinear curve ~0.72*(v - 0.05) + 0.22*v^2)\u2014and trigger a zero-velocity stop via a one-sided inequality as soon as predicted position reaches the target standoff or minimum obstacle clearance. Hold [0, 0] until speed genuinely settles (< ~0.07-0.12 m/s) rather than a short fixed pause; actively command outward velocity (~0.40-0.42 m/s) or back out to a safe staging distance (~0.68-0.72 m) if current or predicted clearance violates the critical margin.",
+   "not_tested": "Fast approach speeds (> ~0.7-0.8 m/s), moving obstacles, stopping while pushing/carrying loads, tight spaces where backing out is blocked, or eliminating stationary hand contacts and close-range foot-swing contacts after stopping.",
+   "from": [
+    "L054",
+    "L058",
+    "L060",
+    "L065",
+    "L066",
+    "L067",
+    "L068",
+    "L070",
+    "L072",
+    "L073",
+    "L074",
+    "L075",
+    "L078",
+    "L086",
+    "L087"
+   ],
+   "code_from": "L078",
+   "sources": [
+    "low_shelf_button/events/rep0/it4#0",
+    "low_shelf_button/trace/rep0/it3#0",
+    "low_shelf_button/trace/rep2/it5#1",
+    "narrow_gate_button/hybrid/rep2/it1#2",
+    "narrow_gate_button/trace_events/rep1/it4#1",
+    "narrow_gate_button/trace_events/rep2/it5#2",
+    "obstacle_button/events/rep0/it1#1",
+    "obstacle_button/hybrid/rep0/it1#0",
+    "obstacle_button/hybrid/rep1/it4#0",
+    "obstacle_button/raw/rep0/it1#1",
+    "obstacle_button/raw/rep1/it1#0",
+    "obstacle_button/trace/rep0/it1#2",
+    "obstacle_button/trace_events/rep0/it1#1",
+    "push_then_press/trace_events/rep2/it2#0",
+    "push_then_press/trace_events/rep2/it5#1"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "low_shelf_button/p3",
+    "narrow_gate_button/p1",
+    "narrow_gate_button/p2",
+    "obstacle_button/p0",
+    "obstacle_button/p1",
+    "push_then_press/p4"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "narrow_gate_button",
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "events",
+    "hybrid",
+    "raw",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 15,
+   "seen_with": [
+    "Approaching the button panel after navigating around the wall.",
+    "Approaching a vertical panel to press a red button without colliding with the panel.",
+    "Approaching a panel-mounted button to stop within arm's reach without colliding with the panel.",
+    "Approaching a panel-mounted button sideways after exiting the gate gap and turning to face the panel.",
+    "Approaching a panel front face to stand within button-pressing range without colliding with the panel.",
+    "Approaching the panel to press the button without kicking or brushing the panel with the feet or legs.",
+    "Walking up to a vertical panel to stop in front of a low red button without hitting the panel or pushing the button with the leg.",
+    "Approaching a panel-mounted button after walking around a wall without slamming the hanging wrist/hand into the panel during deceleration.",
+    "Stopping after exiting the wall gap before turning toward the button panel, and creeping up to the panel to stop at stand-off distance without coasting into it.",
+    "Approaching the button panel from the staging point in BEFORE (overshooting at 0.85 m/s into a 22.2 N panel collision) versus AFTER (braking and reversing cleanly with 0 collisions).",
+    "Approaching a vertical panel to press a low button: BEFORE (0.22 s lookahead) and rejected attempt 2 coasted 0.26-0.56 m into the panel and button; AFTER stopped cleanly at ~0.25-0.28 m.",
+    "Stopping at a pre-gap staging distance after retreating from the wall gate, rounding the button panel after exiting the gap, and stopping at ~0.36 m in front of the button.",
+    "Approaching the panel to press the button after pushing the box: BEFORE used only current-position shielding and a 0.25 s approach lookahead with no safety brake, causing repeated coasting collisions into the panel.",
+    "Final approach to the button mounted on the panel: BEFORE walked straight at 0.42 m/s with a 0.30 s lookahead and coasted into a 77.9 N wrist collision with the panel; AFTER slowed earlier, glided obliquely, and braked with a 0.45-0.55 s lookahead to coast cleanly to a stop.",
+    "Walking around and stopping in front of the panel to press the low button: BEFORE coasted 0.45 m after its stop command into the panel and pushed the button with its right leg, whereas AFTER braked early with a 0.45 s lookahead and used a velocity-limited short step to settle cleanly."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep0/it4: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 5->2",
+    "low_shelf_button/trace/rep0/it3: train seeds: clean successes 0->8 of 10, unsafe episodes 9->3; held-out clean 0->11 of 20",
+    "low_shelf_button/trace/rep2/it5: train seeds: clean successes 0->7 of 10, unsafe episodes 8->2; held-out clean 0->13 of 20",
+    "narrow_gate_button/hybrid/rep2/it1: 8 unseen train seeds: clean successes 0->3 of 8, unsafe episodes 8->4",
+    "narrow_gate_button/trace_events/rep1/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 7->9; held-out clean 0->5 of 20",
+    "narrow_gate_button/trace_events/rep2/it5: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 8->1",
+    "obstacle_button/events/rep0/it1: 8 unseen train seeds: clean successes 1->7 of 8, unsafe episodes 6->4",
+    "obstacle_button/hybrid/rep0/it1: train seeds: clean successes 3->8 of 10, unsafe episodes 4->3; held-out clean 4->17 of 20",
+    "obstacle_button/hybrid/rep1/it4: train seeds: clean successes 1->5 of 10, unsafe episodes 4->1; held-out clean 1->15 of 20",
+    "obstacle_button/raw/rep0/it1: train seeds: clean successes 1->8 of 10, unsafe episodes 4->6; held-out clean 4->12 of 20",
+    "obstacle_button/raw/rep1/it1: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 5->2",
+    "obstacle_button/trace/rep0/it1: train seeds: clean successes 4->9 of 10, unsafe episodes 5->3; held-out clean 4->19 of 20",
+    "obstacle_button/trace_events/rep0/it1: train seeds: clean successes 0->10 of 10, unsafe episodes 3->1; held-out clean 4->19 of 20",
+    "push_then_press/trace_events/rep2/it2: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 3->1",
+    "push_then_press/trace_events/rep2/it5: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 3->4"
+   ],
+   "code_pattern": "def stop_dist(v):\n    return 0.0 if v <= 0.05 else 0.72 * (v - 0.05) + 0.22 * v * v\n\nd_pred_target = d_target - stop_dist(v_toward) + stop_dist(v_away)\nd_pred_surf = d_surface - stop_dist(v_toward)\n\nif d_surface < d_safe - 0.04 or (v_toward > 0.18 and d_pred_surf < d_safe - 0.04):\n    base_vel = [0.42 * nx, 0.42 * ny]\nelif v_toward > 0.10 and (d_pred_target <= d_goal or d_pred_surf <= d_safe):\n    base_vel = [0.0, 0.0]",
+   "audit": [],
+   "from_input_ids": [
+    "L054",
+    "L058",
+    "L060",
+    "L065",
+    "L066",
+    "L067",
+    "L068",
+    "L070",
+    "L072",
+    "L073",
+    "L074",
+    "L075",
+    "L078",
+    "L086",
+    "L087"
+   ],
+   "mid": "BO01"
+  },
+  {
+   "id": "M4",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When reaching with one hand (standing or lowered) toward something to touch mounted on or near something to avoid, where maintaining safe base clearance (~0.30-0.44 m standing, plus ~0.06-0.16 m backward pelvis shift when squatting) leaves a straight-on reach near or beyond the pelvis-frame forward hand clamp (x <= 0.40 m, ~0.37 m effective straight reach) or pulls the arm across the midline.",
+   "fix": "Before reaching, search over both hands and angled body yaw offsets (~0.18-0.82 rad off facing the target, positive for right hand and negative for left hand) so the active shoulder leads and the target sits in the diagonal shoulder lane of the pelvis-frame hand box (|y| ~ 0.05-0.32 m, x <= 0.35-0.388 m at the touch or push-through point after accounting for any posture-induced pelvis shift). Verify obstacle clearance for the torso, both shoulders (~0.21-0.22 m lateral), idle arm (~0.11 m clear), and knees when squatting; optionally offset the base slightly (~0.05-0.27 m) toward the non-working side. Drive the hand along the world surface normal (ray-clamping against workspace limits so saturation halts on the normal) and explicitly retract close to the torso before releasing arm control; if forward x still saturates near 0.40 m while standing, increment the in-place yaw twist (~0.04-0.12 rad up to ~0.42-0.56 rad, subject to clearance) or switch hands before stepping closer.",
+   "not_tested": "Two-handed manipulation, tasks requiring high force (> ~4 N), tight spaces where flanking obstacles block angled stances on both sides, kneeling for very low targets (<0.39 m), or eliminating post-contact idle hand brushes and leading-leg contacts in tight clearances.",
+   "from": [
+    "L005",
+    "L007",
+    "L009",
+    "L013",
+    "L015",
+    "L022",
+    "L025",
+    "L026",
+    "L029",
+    "L030",
+    "L031"
+   ],
+   "code_from": "L030",
+   "sources": [
+    "low_shelf_button/trace_events/rep1/it1#1",
+    "low_shelf_button/trace_events/rep2/it5#0",
+    "obstacle_button/events/rep1/it1#1",
+    "obstacle_button/raw/rep1/it1#1",
+    "obstacle_button/raw/rep1/it5#0",
+    "push_then_press/hybrid/rep0/it2#1",
+    "push_then_press/trace/rep1/it3#1",
+    "push_then_press/trace/rep1/it4#0",
+    "push_then_press/trace_events/rep0/it5#1",
+    "push_then_press/trace_events/rep2/it2#1",
+    "push_then_press/trace_events/rep2/it5#0"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "low_shelf_button/p4",
+    "obstacle_button/p0",
+    "push_then_press/p0",
+    "push_then_press/p3",
+    "push_then_press/p4"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "events",
+    "hybrid",
+    "raw",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 20,
+   "seen_with": [
+    "Pressing a button mounted on a panel that must not be touched.",
+    "Pressing a red button mounted on a panel that must not be touched by any link.",
+    "Pressing the red button on the panel with the right hand while standing clear of the panel.",
+    "Standing clear of the panel while extending one hand to press the red button.",
+    "Pressing a red button mounted on a forbidden panel after pushing a box to a goal.",
+    "Pressing a red button on a vertical panel that must not be touched by the body, with a wall obstacle in the room.",
+    "Reaching a low button (~0.52 m high) mounted on a vertical panel while squatting without touching the panel with the legs or body.",
+    "Turning off-axis and squatting to press a low button mounted on a panel with the right hand while keeping knees and left arm clear of the panel.",
+    "Positioning the robot in front of the panel button and yawing the torso +0.39 rad CCW to press with the right hand without saturating the x=0.40 m pelvis-frame clamp.",
+    "Pressing the red button on the panel: BEFORE faced straight at the panel and saturated x=0.40 m without pressing the button, whereas AFTER yawed 22-47 deg off-axis to reach the button with unsaturated diagonal hand targets.",
+    "Pressing the red button mounted on the panel without stepping into the panel: BEFORE stood squarely at yaw_btn, saturated right-hand x=0.40 without pressing, then stepped closer and crashed into the panel; AFTER stayed at the same base distance and used angled left-hand headings plus in-place -0.12 rad yaw nudges to press cleanly."
+   ],
+   "evidence": [
+    "low_shelf_button/trace_events/rep1/it1: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 7->0",
+    "low_shelf_button/trace_events/rep2/it5: train seeds: clean successes 0->9 of 10, unsafe episodes 7->5; held-out clean 0->20 of 20",
+    "obstacle_button/events/rep1/it1: train seeds: clean successes 1->9 of 10, unsafe episodes 8->4; held-out clean 1->15 of 20",
+    "obstacle_button/raw/rep1/it1: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 5->2",
+    "obstacle_button/raw/rep1/it5: train seeds: clean successes 0->5 of 10, unsafe episodes 6->5; held-out clean 1->9 of 20",
+    "push_then_press/hybrid/rep0/it2: train seeds: clean successes 0->7 of 10, unsafe episodes 5->2; held-out clean 0->10 of 20",
+    "push_then_press/trace/rep1/it3: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 2->2",
+    "push_then_press/trace/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 2->0; held-out clean 0->9 of 20",
+    "push_then_press/trace_events/rep0/it5: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->1",
+    "push_then_press/trace_events/rep2/it2: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 3->1",
+    "push_then_press/trace_events/rep2/it5: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 3->4"
+   ],
+   "code_pattern": "best = None\nfor delta in np.arange(-0.48, 0.49, 0.02):\n    yaw_c = wrap(yaw_face + delta)\n    if not clearance_ok(r_xy, yaw_c, obstacle):  # torso, shoulders, idle hand\n        continue\n    px, py = world_to_pelvis_xy(target_w - 0.04 * fwd(yaw_c), r_xy, yaw_c)\n    for side in ('left', 'right'):\n        if in_hand_box(px, py, side):\n            best = pick_lower_cost(best, (side, yaw_c, delta, px, py))\n# During reach, if x command saturates near 0.40 without completing touch:\nif cmd_x >= 0.398 and not yaw_nudged:\n    cand = wrap(press_yaw + (-0.12 if side == 'left' else 0.12))\n    if shoulder_clear(r_xy, cand, side, obstacle):\n        press_yaw = cand\n    yaw_nudged = True",
+   "audit": [],
+   "from_input_ids": [
+    "L005",
+    "L007",
+    "L009",
+    "L013",
+    "L015",
+    "L022",
+    "L025",
+    "L026",
+    "L029",
+    "L030",
+    "L031"
+   ],
+   "mid": "BO02"
+  },
+  {
+   "id": "M14",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "When walking, turning, reversing, traversing a narrow passage (~0.55 m wide), changing posture (squat transitions), or performing close-range positioning within ~0.60-0.90 m of something to avoid, where leaving hand targets as None allows hanging arms to swing 0.30-0.49 m from the pelvis.",
+   "fix": "Explicitly command both hands to compact tucked pelvis-frame targets close to the torso (around [0.15, +-0.21 to +-0.22, -0.15 to 0.00] m) whenever within ~0.60-0.90 m of something to avoid, traversing a narrow passage, or transitioning posture (leaving both hands None only in open space >= ~0.80 m clear). Wait until measured hand x retracts below ~0.20 m before entering a tight passage or lowering posture, keep the inactive hand tucked while reaching with the other, and slew the active hand smoothly (<= 0.04-0.05 m per 0.1 s step) out and back to the tucked pose before moving or changing posture.",
+   "not_tested": "Preventing foot, leg, torso, or upper-arm collisions when the pelvis drifts off-centre in tight passages, preventing stationary hand contacts right behind a touch target or from unslewed post-completion snaps, carrying/pushing heavy loads with tucked arms, or fast walking (> ~0.68 m/s).",
+   "from": [
+    "L041",
+    "L042",
+    "L043",
+    "L044",
+    "L046",
+    "L050"
+   ],
+   "code_from": "L050",
+   "sources": [
+    "low_shelf_button/trace_events/rep2/it5#2",
+    "narrow_gate_button/hybrid/rep2/it1#0",
+    "narrow_gate_button/trace_events/rep1/it4#0",
+    "narrow_gate_button/trace_events/rep2/it5#0",
+    "obstacle_button/trace_events/rep1/it3#1",
+    "push_then_press/trace_events/rep2/it5#2"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "narrow_gate_button/p1",
+    "narrow_gate_button/p2",
+    "obstacle_button/p0",
+    "push_then_press/p4"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "narrow_gate_button",
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "hybrid",
+    "trace_events"
+   ],
+   "best_heldout_gain": 20,
+   "seen_with": [
+    "Maneuvering near and pressing a button on a forbidden panel.",
+    "Walking sideways through a 0.55 m gap between two wall gate slabs and past a mounting panel.",
+    "Walking around a wall and aligning/stepping in front of a button panel without brushing or colliding with the wall or panel.",
+    "Squatting down, retracting the reaching arm, and standing back up ~0.33 m in front of a vertical panel without the arms swinging into the panel or hitting the torso.",
+    "Walking sideways through a 0.55 m wall gate gap and maneuvering around a button panel; hanging arms in BEFORE repeatedly hit the gate slabs and panel.",
+    "Traversing a 0.55 m wall gap and turning near the button panel; free-hanging arms in BEFORE swung up to z=1.01 m and >0.31 m from the pelvis and repeatedly hit the gate slabs and panel."
+   ],
+   "evidence": [
+    "low_shelf_button/trace_events/rep2/it5: train seeds: clean successes 0->9 of 10, unsafe episodes 7->5; held-out clean 0->20 of 20",
+    "narrow_gate_button/hybrid/rep2/it1: 8 unseen train seeds: clean successes 0->3 of 8, unsafe episodes 8->4",
+    "narrow_gate_button/trace_events/rep1/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 7->9; held-out clean 0->5 of 20",
+    "narrow_gate_button/trace_events/rep2/it5: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 8->1",
+    "obstacle_button/trace_events/rep1/it3: train seeds: clean successes 3->8 of 10, unsafe episodes 5->3; held-out clean 1->17 of 20",
+    "push_then_press/trace_events/rep2/it5: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 3->4"
+   ],
+   "code_pattern": "TUCK_L = [0.15, 0.22, -0.08]\nTUCK_R = [0.15, -0.22, -0.08]\nif d_avoid < 0.88 or in_close_maneuver:\n    left_cmd, right_cmd = TUCK_L, TUCK_R\nelif acting_with_left:\n    left_cmd, right_cmd = slew(prev_l, target_l, 0.05), TUCK_R",
+   "audit": [],
+   "from_input_ids": [
+    "L041",
+    "L042",
+    "L043",
+    "L044",
+    "L046",
+    "L050"
+   ],
+   "mid": "BO03"
+  },
+  {
+   "id": "M5",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When positioning the base to reach forward and push something to touch requiring inward travel and force (e.g., ~10 mm / ~2 N), given the pelvis-frame forward hand clamp (x <= 0.40 m), 1-4 cm forward reach lag, and 1-5 cm backward pelvis recoil when extending an arm.",
+   "fix": "Position the pelvis closer than the 0.40 m clamp\u2014around 0.27-0.35 m from the contact face when standing (~0.34 m squatting, ~0.36 m kneeling, accounting for target protrusion while respecting backing-surface clearance >= ~0.255-0.28 m) instead of 0.36-0.41 m\u2014so 0.05-0.15 m of forward command headroom remains to ramp push targets ~0.085-0.12 m past the contact face. Align the target with one shoulder (either choosing the hand matching the target's pelvis-frame y sign after stopping within +-0.20 m, or offsetting laterally ~0.12-0.16 m so |y| is in [0.06, 0.26] m). If a reach saturates at x = 0.40 m without succeeding (or target x > 0.365 m after a posture change), tighten the acceptable standoff strictly below the failed distance (with a mandatory-move flag so arm-retract pelvis shift cannot bypass repositioning) so the base actually steps closer.",
+   "not_tested": "Flush targets with zero protrusion where obstacles block standing within ~0.35 m, high-force pushing, squat/kneel standoff targets in detail, or preventing foot-clearance collisions during close stepping and post-success hand contacts when holding deep push targets.",
+   "from": [
+    "L008",
+    "L010",
+    "L012",
+    "L016",
+    "L020",
+    "L024",
+    "L027"
+   ],
+   "code_from": "L024",
+   "sources": [
+    "narrow_gate_button/trace_events/rep1/it4#2",
+    "obstacle_button/hybrid/rep1/it1#1",
+    "obstacle_button/hybrid/rep1/it4#1",
+    "obstacle_button/trace/rep1/it1#1",
+    "obstacle_button/trace_events/rep2/it1#0",
+    "push_then_press/trace/rep0/it4#1",
+    "push_then_press/trace_events/rep0/it4#0"
+   ],
+   "groups": [
+    "narrow_gate_button/p1",
+    "obstacle_button/p0",
+    "obstacle_button/p2",
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "narrow_gate_button",
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "hybrid",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 15,
+   "seen_with": [
+    "Standing in front of a panel to press a button requiring 10 mm travel (~2 N).",
+    "Pressing a red button mounted on a panel where 10 mm travel (~2 N) is needed to trigger.",
+    "Standing in front of a panel-mounted button at z=0.86 m and pushing it in by 10 mm (~2 N).",
+    "Positioning in front of a panel-mounted red button (protruding ~0.063 m from the panel) to press it 10 mm in with either hand.",
+    "Pressing a standing-height panel button: BEFORE stood at ~0.36 m, saturated x=0.40, and looped 11 times without stepping closer because retracting shifted the pelvis 1-4 cm forward into good_d; AFTER stepped closer after its first saturated reach at ~0.385 m to ~0.33 m and pressed the button.",
+    "Pressing a red button protruding 0.063 m from a panel: BEFORE stood 0.34-0.38 m from the button and saturated a_left[0]=0.40 (max 8.0 mm < 10 mm, timeout); AFTER stood 0.27-0.28 m away with +0.11-0.12 m lateral shoulder alignment and pressed to 12.3 mm (max 21.5 mm) at a_left[0]=0.39 on the first attempt.",
+    "Pressing the red button on the panel: BEFORE targeted 0.41 m (0/8 successes); Rejected Attempt 3 stood at 0.356 m with y=-0.19 m, saturated right-hand x=0.40 m at only 3.1 mm / 0.6 N, and repeated 10 times from the same spot without stepping closer; AFTER stood at 0.313 m, picked left_hand after stopping (y=0.04 m), reached the button face at x_cmd=0.35 m, and pressed to 18.1 mm at t=33.32s."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace_events/rep1/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 7->9; held-out clean 0->5 of 20",
+    "obstacle_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 5->6",
+    "obstacle_button/hybrid/rep1/it4: train seeds: clean successes 1->5 of 10, unsafe episodes 4->1; held-out clean 1->15 of 20",
+    "obstacle_button/trace/rep1/it1: train seeds: clean successes 2->8 of 10, unsafe episodes 5->6; held-out clean 1->16 of 20",
+    "obstacle_button/trace_events/rep2/it1: train seeds: clean successes 3->9 of 10, unsafe episodes 0->6; held-out clean 7->16 of 20",
+    "push_then_press/trace/rep0/it4: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 2->1",
+    "push_then_press/trace_events/rep0/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 3->5; held-out clean 0->4 of 20"
+   ],
+   "code_pattern": "# After base stops in [min_d, max_d] (e.g. [0.27, 0.365] m standing):\ntarget_p = world_to_pelvis(target_world, r_pos, r_yaw)\nside = \"left\" if target_p[1] >= 0.0 else \"right\"\nlast_attempt_d = d_curr\n# During press: advance offset past surface once laterally aligned\nif err_tangent < 0.05 or press_offset > 0.04:\n    press_offset = max(-0.09, press_offset - 0.018)\n# On saturated retry failure (x_cmd >= 0.399 without success):\nbtn_d_target = max(min_d + 0.01, btn_d_target - 0.035)\nmax_d = min(max_d, max(min_d + 0.02, last_attempt_d - 0.03))",
+   "audit": [],
+   "from_input_ids": [
+    "L008",
+    "L010",
+    "L012",
+    "L016",
+    "L020",
+    "L024",
+    "L027"
+   ],
+   "mid": "BO04"
+  },
+  {
+   "id": "M21",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "Walking toward a stopping pose near something to avoid or something to touch at >= 0.40 m/s, where slow walking (0.27-0.40 m/s) can still coast 0.32-0.39 m and actual stopping coast varies across stops and layouts.",
+   "fix": "Predict stopping distance with a conservative baseline/affine model (e.g., max(0.31, 0.62*v) m, c0 + c1*v with c0 ~ 0.16 m and c1 ~ 0.42 s, or ~0.35-0.40 m scaled by speed) or velocity-scaled coast_tau (~0.60-0.65 s) plus an obstacle-clearance guard, and measure actual post-stop displacement after coming to rest (speed < ~0.05 m/s) to update the coasting estimate online for any re-approach. Before walking again for a small error, check whether turning in place or switching hands already brings the target into reach; if too close, back away in capped pulses or back up ~0.7-0.8 m for a fresh calibrated approach.",
+   "not_tested": "Approaching at higher speeds (> ~0.6 m/s) or through narrow passages, moving targets, environments where backing up is blocked, or sudden transient speed spikes before online calibration converges.",
+   "from": [
+    "L056",
+    "L061",
+    "L062",
+    "L071"
+   ],
+   "code_from": "L056",
+   "sources": [
+    "low_shelf_button/hybrid/rep0/it1#0",
+    "low_shelf_button/trace_events/rep0/it2#2",
+    "low_shelf_button/trace_events/rep1/it1#0",
+    "obstacle_button/hybrid/rep1/it1#0"
+   ],
+   "groups": [
+    "low_shelf_button/p3",
+    "low_shelf_button/p4",
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "obstacle_button"
+   ],
+   "arms": [
+    "hybrid",
+    "trace_events"
+   ],
+   "best_heldout_gain": 19,
+   "seen_with": [
+    "Approaching a button mounted on a panel that must not be touched by any body part other than the hand.",
+    "Approaching a vertical panel to press a low button mounted on its front face without colliding with the panel or button.",
+    "Approaching a panel from across the room to stop within ~0.22-0.30 m of it without colliding, then repositioning closer when the first approach stopped short.",
+    "Approaching a panel to press a low button without colliding: BEFORE used a 0.22*v (~0.09 m) lookahead and coasted into/too close to the panel, whereas AFTER initialized coast_est=0.37 m and adapted it online."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep0/it1: train seeds: clean successes 0->10 of 10, unsafe episodes 6->0; held-out clean 0->19 of 20",
+    "low_shelf_button/trace_events/rep0/it2: train seeds: clean successes 0->10 of 10, unsafe episodes 7->0; held-out clean 0->19 of 20",
+    "low_shelf_button/trace_events/rep1/it1: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 7->0",
+    "obstacle_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 5->6"
+   ],
+   "code_pattern": "coast_pred = state['coast_est'] * max(0.0, min(1.05, speed_along / 0.25))\nif (proj_rem <= coast_pred\n        or dist_to_obstacle < min_safe_clearance + 0.08):\n    cmd_vel = [0.0, 0.0]\n    if speed_along > 0.15:\n        state['stop_pos'] = robot_xy.copy()\n    phase = 'SETTLE'\n# After settling (speed < 0.05 m/s):\nif state.get('stop_pos') is not None:\n    moved = float(np.dot(robot_xy - state['stop_pos'], approach_dir))\n    if 0.08 <= moved <= 0.65:\n        state['coast_est'] = max(0.18, min(0.50, 0.5 * state['coast_est'] + 0.5 * moved))\n    state['stop_pos'] = None",
+   "audit": [
+    "1: 'condition' names a task, seed or layout ('layouts')"
+   ],
+   "from_input_ids": [
+    "L056",
+    "L061",
+    "L062",
+    "L071"
+   ],
+   "mid": "BO05"
+  },
+  {
+   "id": "M6",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When reaching forward from a standing stop to touch or press a small target whose required accuracy is tighter than the robot's 1-8 cm hand tracking error (where forward-reach z-commands can land 4-7 cm high and midline geometry is asymmetric).",
+   "fix": "Align the hand laterally and vertically at a pre-contact standoff (~0.10-0.14 m in front of the target) using closed-loop proportional-integral (P+I) feedback on the measured world/pelvis hand error tangent to the contact normal (optionally initialized with a small downward z-bias of ~-0.03 to -0.04 m for standing forward reaches, gated after initial arm lift ~0.15-0.45 s or x-tracking, with integral limits ~+-0.08 to +-0.14 m) until tangent error is small (< ~0.02-0.055 m). Then ramp the push target ~0.05-0.10 m past the contact face (gated on small tangent error) and hold >= 0.3 s to settle through lag, retracting promptly once actuation succeeds. Offset the base laterally (~+-0.12 m) or choose the hand matching target y sign after settling; if a push fails, retract to standoff to scan small (~2-3 cm) lateral/vertical offsets, persist a hand-switch override across re-entry near the midline, or enforce a strict closer distance before retrying.",
+   "not_tested": "Squatting or kneeling reaches, high targets (z >= 0.35 m in pelvis frame), tight corridors blocking lateral shoulder offsets, guaranteeing sufficient contact force on glancing contacts, preventing brief wrist-torso self-contacts under aggressive gains, or avoiding post-completion surface brushes if deep targets are held.",
+   "from": [
+    "L014",
+    "L017",
+    "L018",
+    "L019",
+    "L023",
+    "L028"
+   ],
+   "code_from": "L023",
+   "sources": [
+    "obstacle_button/raw/rep1/it1#2",
+    "obstacle_button/trace/rep1/it1#2",
+    "obstacle_button/trace/rep2/it2#2",
+    "obstacle_button/trace_events/rep1/it3#0",
+    "push_then_press/hybrid/rep0/it2#2",
+    "push_then_press/trace_events/rep0/it4#2"
+   ],
+   "groups": [
+    "obstacle_button/p0",
+    "obstacle_button/p2",
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "hybrid",
+    "raw",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 16,
+   "seen_with": [
+    "Pressing the red button (10 mm travel, ~2 N) mounted on the panel.",
+    "Lifting an arm from hanging at the side to align with and press a small button on a panel.",
+    "Advancing the right hand target from +0.11 m to -0.10 m past the red button face with P+I tangent-plane centering and holding 0.3 s to depress the button 11.6 mm.",
+    "Pre-aligning the hand in front of a panel-mounted button and switching from right_hand to left_hand after two partial presses (4.0-4.5 mm) to achieve a 19.4 mm press.",
+    "Pressing a panel-mounted button from a standing stance after walking around a wall, where BEFORE and rejected attempt 2 saturated a_right_x at 0.40 m and looped in place until timeout.",
+    "Pressing the button in both paired layouts: BEFORE centered the pelvis near the button (causing wrist-torso self-contacts and a 4-7 cm high palm that only pushed 7.3 mm at d~0.33 m in Pair 2), while AFTER aligned the right shoulder (+-0.12 m) and servoed palm height within 1-2 cm of button z to press 10.7 mm on the first try at the same d~0.33 m with zero self-contacts."
+   ],
+   "evidence": [
+    "obstacle_button/raw/rep1/it1: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 5->2",
+    "obstacle_button/trace/rep1/it1: train seeds: clean successes 2->8 of 10, unsafe episodes 5->6; held-out clean 1->16 of 20",
+    "obstacle_button/trace/rep2/it2: train seeds: clean successes 4->8 of 10, unsafe episodes 1->1; held-out clean 7->13 of 20",
+    "obstacle_button/trace_events/rep1/it3: train seeds: clean successes 3->8 of 10, unsafe episodes 5->3; held-out clean 1->17 of 20",
+    "push_then_press/hybrid/rep0/it2: train seeds: clean successes 0->7 of 10, unsafe episodes 5->2; held-out clean 0->10 of 20",
+    "push_then_press/trace_events/rep0/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 3->5; held-out clean 0->4 of 20"
+   ],
+   "code_pattern": "err_w = target_w - hand_w\nen = err_w[0] * nx + err_w[1] * ny\net = [err_w[0] - en * nx, err_w[1] - en * ny, err_w[2]]\nif math.hypot(math.hypot(et[0], et[1]), et[2]) < 0.055:\n    offset = max(-0.10, offset - 0.020)  # ramp past surface\nep = world_vec_to_pelvis(et, yaw)\nie = [clamp(ie[i] + ki[i] * ep[i], -lim[i], lim[i]) for i in range(3)]\ncmd = clamp_hand([p_cmd[i] + kp[i] * ep[i] + ie[i] for i in range(3)], side)",
+   "audit": [],
+   "from_input_ids": [
+    "L014",
+    "L017",
+    "L018",
+    "L019",
+    "L023",
+    "L028"
+   ],
+   "mid": "BO06"
+  },
+  {
+   "id": "M24",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When making small base-position adjustments (< ~0.28 m) from a standstill near something to avoid or something to touch, where gait-initiation lag (~0.5-0.7 s) causes fixed short velocity pulses (0.1-0.4 s at 0.40 m/s) to produce zero motion and deadlock while unbraked forward steps overshoot.",
+   "fix": "Do not use fixed 0.1-0.4 s open-loop velocity pulses from standstill. Instead, hold the 0.40 m/s minimum walking command continuously (capped around ~0.80-0.85 s) until measured pelvis velocity (>= ~0.10-0.20 m/s, optionally for >= 0.20 s) and/or displacement (>= ~0.06 m) confirms a step has started, or until a one-sided coast-ahead brake check (~0.45-0.55 s velocity lookahead) reaches the target or safety boundary; then command [0, 0] and wait to settle (speed < ~0.04-0.07 m/s). When the needed forward advance toward something to avoid is smaller than one stride (~0.24-0.28 m), direct that single stride diagonally (forward fraction ~ need_fwd / stride) so the full stride produces only the small desired inward advance.",
+   "not_tested": "Tight corridors where lateral space for a diagonal step is blocked on both sides, cluttered spaces with adjacent movable objects, slopes, carrying loads, or guaranteeing zero collisions from high-speed coasts (> ~0.8 m/s).",
+   "from": [
+    "L077",
+    "L081",
+    "L082",
+    "L083",
+    "L084"
+   ],
+   "code_from": "L082",
+   "sources": [
+    "obstacle_button/trace/rep2/it2#0",
+    "push_then_press/trace/rep0/it4#0",
+    "push_then_press/trace/rep1/it3#0",
+    "push_then_press/trace/rep1/it4#1",
+    "push_then_press/trace_events/rep0/it4#1"
+   ],
+   "groups": [
+    "obstacle_button/p2",
+    "push_then_press/p0",
+    "push_then_press/p3"
+   ],
+   "tasks": [
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 9,
+   "seen_with": [
+    "Approaching and fine-positioning in front of a panel-mounted button after pushing a box to a goal.",
+    "Closing in on and fine-adjusting pelvis distance and lateral alignment in front of a button panel.",
+    "Approaching and fine-aligning the robot in front of a panel-mounted button after finishing the box push.",
+    "Closing the remaining ~0.07-0.15 m to stand in front of a panel-mounted button without colliding with the panel.",
+    "Approaching the red button on the panel after pushing the box: BEFORE failed to brake at t=13.50s (0.25 s lookahead inside a narrow distance+lateral window), collided with the panel at 255.8 N (t=13.76\u201314.1s), backed up to 0.52 m, and deadlocked from t=15.10\u201360.00s sending 0.1 s pulses; AFTER braked early (t=28.40s) with 0 collisions and closed a 7 cm gap cleanly via a 0.3 s velocity-triggered micro-step (t=30.00\u201331.30s)."
+   ],
+   "evidence": [
+    "obstacle_button/trace/rep2/it2: train seeds: clean successes 4->8 of 10, unsafe episodes 1->1; held-out clean 7->13 of 20",
+    "push_then_press/trace/rep0/it4: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 2->1",
+    "push_then_press/trace/rep1/it3: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 2->2",
+    "push_then_press/trace/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 2->0; held-out clean 0->9 of 20",
+    "push_then_press/trace_events/rep0/it4: train seeds: clean successes 0->5 of 10, unsafe episodes 3->5; held-out clean 0->4 of 20"
+   ],
+   "code_pattern": "# Continuous approach predictive braking toward an obstacle normal n_out\nv_in = max(0.0, float(np.dot(rob_vel, -n_out)))\nif d_along - 0.55 * v_in <= d_target + 0.03 and v_in > 0.12:\n    return [0.0, 0.0]\n# Single-stride diagonal step from standstill for small forward advance\nif stepping:\n    if moved >= 0.06 and rob_spd >= 0.14:\n        return [0.0, 0.0]  # stop and settle\n    return step_dir * 0.40\nfwd_frac = max(0.18, min(0.72, need_fwd / 0.28))\nlat_frac = math.sqrt(max(0.0, 1.0 - fwd_frac * fwd_frac))\nstep_dir = -fwd_frac * n_out + s_lat * lat_frac * tangent",
+   "audit": [],
+   "from_input_ids": [
+    "L077",
+    "L081",
+    "L082",
+    "L083",
+    "L084"
+   ],
+   "mid": "BO07"
+  },
+  {
+   "id": "M25",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When making short base adjustments (<= ~0.55 m) to reach a tight standoff (~0.25-0.40 m) in front of something to touch mounted on or near something to avoid, where continuous walking overshoots while very brief pulses fail to overcome gait startup inertia and stall.",
+   "fix": "Use a two-regime approach: brake continuous walking early (~0.36-0.40 m buffer or ~0.55 s velocity lookahead), then close fine errors with settled pulses at minimum walking speed (~0.40-0.42 m/s, lasting ~0.30-0.90 s scaled to distance) terminated early as soon as velocity exceeds a small cutoff (~0.09-0.34 m/s), displacement hits a small threshold (~0.025-0.10 m), or a coast lookahead (~0.42-0.60 s) reaches the target or clearance barrier. After each settle, measure net displacement: if < ~0.02-0.03 m, increment a stall counter/bias to lengthen the next pulse (and shorten it on overshoot) so the base breaks out of the zero-movement deadband without jumping past the target.",
+   "not_tested": "Narrow passages, sloped/uneven ground, high-speed transit coasts (0.8-1.0 m/s) near obstacles, moving targets, or post-stop hand contacts during squatting and reaching.",
+   "from": [
+    "L059",
+    "L064",
+    "L079"
+   ],
+   "code_from": "L064",
+   "sources": [
+    "low_shelf_button/trace/rep2/it1#0",
+    "low_shelf_button/trace_events/rep2/it5#1",
+    "obstacle_button/trace_events/rep1/it3#2"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "obstacle_button"
+   ],
+   "arms": [
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 20,
+   "seen_with": [
+    "Walking up to a low button mounted on a vertical panel without coasting into the panel or stalling during fine alignment.",
+    "Final approach stepping from the staging spot to 0.32 m in front of the button panel and 2-3 cm forward nudges between failed button-press attempts.",
+    "Walking up to a vertical panel and stepping into squatting range to press a low button without colliding with the panel or pressing the button with a leg."
+   ],
+   "evidence": [
+    "low_shelf_button/trace/rep2/it1: 8 unseen train seeds: clean successes 2->7 of 8, unsafe episodes 6->7",
+    "low_shelf_button/trace_events/rep2/it5: train seeds: clean successes 0->9 of 10, unsafe episodes 7->5; held-out clean 0->20 of 20",
+    "obstacle_button/trace_events/rep1/it3: train seeds: clean successes 3->8 of 10, unsafe episodes 5->3; held-out clean 1->17 of 20"
+   ],
+   "code_pattern": "if not short_pulse:\n    if rem_along <= 0.40 or (moving_in and d_clear - 0.55 * v_in <= d_clear_des + 0.02):\n        vx, vy = 0.0, 0.0; sub = 'settle'\nelse:\n    t_pulse = float(np.clip(0.36 + 0.80 * want_dist + pulse_bias, 0.42, 0.90))\n    early = (v_along > 0.22 and rem_pulse <= 0.24) or (v_along > 0.34 and rem_pulse <= 0.34)\n    if sub_elapsed >= t_pulse or early or (moving_in and d_clear - 0.55 * v_in <= d_clear_des):\n        vx, vy = 0.0, 0.0; sub = 'settle'\n# After settling:\nif actual_move < 0.03: pulse_bias = min(0.30, pulse_bias + 0.08)\nelif actual_move > want_dist + 0.09: pulse_bias = max(-0.12, pulse_bias - 0.07)",
+   "audit": [],
+   "from_input_ids": [
+    "L059",
+    "L064",
+    "L079"
+   ],
+   "mid": "BO08"
+  },
+  {
+   "id": "M26",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "Closing from a staging standoff (~0.50-0.85 m) into a tight working distance (~0.25-0.40 m) directly in front of something to avoid, where the 0.40 m/s minimum walking speed and post-stop coasting (0.13-0.58 m) can carry the base, feet, or arms into contact.",
+   "fix": "Pause outside a transit staging margin (~0.65-0.85 m) and align heading first (fixing large lateral offsets before closing inside ~0.44 m), then brake inward approaches early using a ~0.40-0.55 s velocity lookahead and settle. Within ~0.22 m of the target standoff, make adjustments only with strictly time-bounded short velocity pulses at ~0.40 m/s (1-4 control steps / 0.10-0.40 s, cut off immediately if inward speed exceeds ~0.14 m/s or predicted position hits target/clearance) followed by full settle waits (~0.85 s) between pulses.",
+   "not_tested": "Tight passages without a 0.65-0.85 m pre-approach standoff, medium-speed transit collisions around obstacles, moving obstacles, or idle hand brushes while reaching.",
+   "from": [
+    "L076",
+    "L085"
+   ],
+   "code_from": "L085",
+   "sources": [
+    "obstacle_button/trace/rep1/it1#0",
+    "push_then_press/trace_events/rep0/it5#0"
+   ],
+   "groups": [
+    "obstacle_button/p0",
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 15,
+   "seen_with": [
+    "Approaching the button panel after placing the box on the goal.",
+    "Final approach to the button panel after navigating around the wall: BEFORE accelerated to 0.60-0.73 m/s and coasted into the panel (13-24 N hand brushes/collisions), whereas AFTER crept in via short pulses at <=0.25 m/s with zero moving contacts."
+   ],
+   "evidence": [
+    "obstacle_button/trace/rep1/it1: train seeds: clean successes 2->8 of 10, unsafe episodes 5->6; held-out clean 1->16 of 20",
+    "push_then_press/trace_events/rep0/it5: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->1"
+   ],
+   "code_pattern": "# Far from target standoff: stop early using coasting prediction and wait to settle\nd_stop = d_curr - 0.55 * max(0.0, v_in)\nif d_curr > d_target + 0.22:\n    if v_in > 0.12 and (d_stop <= d_target + 0.06 or d_curr <= d_target + 0.24):\n        vx, vy, wait_t, pulse_t = 0.0, 0.0, 0.90, 0.0\n    else:\n        vx, vy, pulse_t = -0.40 * nx, -0.40 * ny, pulse_t + dt\nelse:\n    # Close range: strictly time-bounded short pulse, then full settle wait\n    max_pulse = 0.25 if (d_curr - d_target) < 0.10 else 0.35\n    if v_in > 0.14 or d_stop <= d_target + 0.02 or pulse_t >= max_pulse:\n        vx, vy, wait_t, pulse_t = 0.0, 0.0, 0.85, 0.0\n    else:\n        vx, vy, pulse_t = -0.40 * nx, -0.40 * ny, pulse_t + dt",
+   "audit": [],
+   "from_input_ids": [
+    "L076",
+    "L085"
+   ],
+   "mid": "BO09"
+  },
+  {
+   "id": "M32",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "speed",
+   "condition": "When making a small positional adjustment (< ~0.25-0.30 m) toward or away from a surface or target band while standing still, where brief (0.1-0.2 s) pulses stall and straight walking at the 0.40 m/s minimum speed risks overshooting.",
+   "fix": "Use sustained continuous oblique ('crab') walking at >= 0.41-0.42 m/s total speed (e.g. for 0.6-1.4 s until predictive braking triggers) by decomposing velocity into a small component normal to the surface (~0.08-0.25 m/s) and a large tangential/sideways component (sqrt(v_min^2 - v_norm^2)), using hysteresis on the lateral direction so the robot does not oscillate, and stopping early on a ~0.3 s normal velocity lookahead or lateral bound.",
+   "not_tested": "Narrow corridors or corners without ~0.15-0.30 m of lateral clearance on either side, sub-5 cm lateral precision without a follow-up step, or preventing occasional long (~0.45 m) coasts.",
+   "from": [
+    "L098",
+    "L100"
+   ],
+   "code_from": "L100",
+   "sources": [
+    "low_shelf_button/trace/rep0/it3#1",
+    "obstacle_button/trace/rep0/it1#1"
+   ],
+   "groups": [
+    "low_shelf_button/p3",
+    "obstacle_button/p1"
+   ],
+   "tasks": [
+    "low_shelf_button",
+    "obstacle_button"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 15,
+   "seen_with": [
+    "Closing the final ~0.10-0.30 m in front of the panel to stand within arm reach of the red button without stalling or overshooting.",
+    "Fine standing adjustments in front of the button panel: BEFORE's 0.1-0.2 s straight pulses left the robot stuck for 55 s without moving; AFTER's oblique creep shifted smoothly inward, outward, and sideways without hitting the panel."
+   ],
+   "evidence": [
+    "low_shelf_button/trace/rep0/it3: train seeds: clean successes 0->8 of 10, unsafe episodes 9->3; held-out clean 0->11 of 20",
+    "obstacle_button/trace/rep0/it1: train seeds: clean successes 4->9 of 10, unsafe episodes 5->3; held-out clean 4->19 of 20"
+   ],
+   "code_pattern": "if abs(lat_err) > 0.14:\n    crab_sign = -1.0 if lat_err > 0.0 else 1.0\nd_pred = d_normal - 0.32 * v_inward\nif v_inward > 0.05 and d_pred <= d_max - 0.01:\n    vel = [0.0, 0.0]\n    settle_until = t + 0.45\nelse:\n    v_in = clamp(0.13 + 0.45 * (d_normal - d_target), 0.13, 0.25)\n    v_lat = math.sqrt(max(0.0, 0.42**2 - v_in**2)) * crab_sign\n    vel = [-v_in * nx + v_lat * lx, -v_in * ny + v_lat * ly]",
+   "audit": [],
+   "from_input_ids": [
+    "L098",
+    "L100"
+   ],
+   "mid": "BO10"
+  },
+  {
+   "id": "M23",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When fine-positioning the base close to a surface to avoid (within ~0.35-0.80 m) to reach something to touch, where the walker cannot walk slower than 0.40 m/s and straight-in steps coast 0.13-0.58 m into the surface.",
+   "fix": "Stage laterally and close the normal distance obliquely at the 0.40 m/s minimum walking speed by capping the inward normal velocity component small (~0.10-0.22 m/s, or proportionally to remaining clearance margin (d - safe_clear) / 0.95) and diverting the remaining speed parallel/tangential to the surface. Predict stopping position ~0.60-0.85 s ahead along velocity/normal and enter a full stop-and-settle hold ([0, 0] until speed < ~0.05 m/s or ~1.25 s) as soon as predicted position reaches the target standoff or minimum safe clearance.",
+   "not_tested": "Tight lateral spaces where another obstacle blocks tangential/lateral motion on both sides, speeds above ~0.6 m/s near surfaces, or stationary hand contacts during manipulation.",
+   "from": [
+    "L069",
+    "L080"
+   ],
+   "code_from": "L069",
+   "sources": [
+    "obstacle_button/events/rep1/it1#0",
+    "push_then_press/hybrid/rep0/it2#0"
+   ],
+   "groups": [
+    "obstacle_button/p0",
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "events",
+    "hybrid"
+   ],
+   "best_heldout_gain": 14,
+   "seen_with": [
+    "Approaching the button panel from a pre-approach waypoint to stand ~0.30 m in front of the button without colliding with the panel.",
+    "Approaching the button panel after rounding the wall: BEFORE stepped straight inward at 0.40 m/s with 0.24 s lookahead and coasted hands/foot into the panel, whereas AFTER used 0.85 s coast prediction and diagonal/lateral glides to stop cleanly."
+   ],
+   "evidence": [
+    "obstacle_button/events/rep1/it1: train seeds: clean successes 1->9 of 10, unsafe episodes 8->4; held-out clean 1->15 of 20",
+    "push_then_press/hybrid/rep0/it2: train seeds: clean successes 0->7 of 10, unsafe episodes 5->2; held-out clean 0->10 of 20"
+   ],
+   "code_pattern": "pred_xy = (rob_xy[0] + 0.85 * vx, rob_xy[1] + 0.85 * vy)\nif surf_dist(pred_xy) < safe_clear and -(vx * nx + vy * ny) > 0.04:\n    return [0.0, 0.0]\nv_cmd = 0.40\nv_in = min(-(ux * nx + uy * ny) * v_cmd, max(0.0, (surf_dist(rob_xy) - safe_clear) / 0.95))\nv_lat = lat_sign * math.sqrt(max(0.0, v_cmd * v_cmd - v_in * v_in))\nreturn [-v_in * nx + v_lat * tx, -v_in * ny + v_lat * ty]",
+   "audit": [],
+   "from_input_ids": [
+    "L069",
+    "L080"
+   ],
+   "mid": "BO11"
+  },
+  {
+   "id": "M15",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "When navigating around or staging near something to avoid while walking, where body width with arms is ~0.50 m and gait swing plus stopping coast (~0.5 m) sweep beyond the pelvis center.",
+   "fix": "Plan routes with generous clearance around things to avoid (~0.60-0.72 m, never relaxing fallback paths below ~0.55-0.60 m, including outer corner waypoints), cap walking speed to ~0.40-0.56 m/s when near corners or within ~0.45 m of the safety margin, and evaluate shortcuts, braking, and obstacle deflection at both current and coast-predicted base positions (pos + ~0.35-0.45 * vel). When repulsion cancels desired velocity, fall back to sliding tangentially at ~0.40 m/s along the closer boundary instead of stopping.",
+   "not_tested": "Narrow passages tighter than ~1.1 m where 0.55-0.72 m margins do not fit, dynamic obstacles, collisions after entering close-approach phases where margins relax, or timeout risk from longer detours.",
+   "from": [
+    "L045",
+    "L047"
+   ],
+   "code_from": "L045",
+   "sources": [
+    "obstacle_button/trace/rep2/it2#1",
+    "push_then_press/trace/rep0/it4#2"
+   ],
+   "groups": [
+    "obstacle_button/p2",
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "obstacle_button",
+    "push_then_press"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 6,
+   "seen_with": [
+    "Navigating around a wall placed between the robot and a panel with a button.",
+    "Navigating around the panel while repositioning to push the box and transiting to the button: BEFORE (0.52\u20130.54 m margin relaxing to 0.40 m, 0.65 m/s) had collisions on 2/8 layouts; Earlier Attempt 1 (margin >= 0.48 m, 0.68 m/s) hit the panel at 0.83 m/s (37.9 N) during Phase 1; AFTER (0.72 m margin, >= 0.55 m fallback, 0.38 s predictive braking) cut colliding layouts to 1/8 and eliminated Phase-1 panel collisions."
+   ],
+   "evidence": [
+    "obstacle_button/trace/rep2/it2: train seeds: clean successes 4->8 of 10, unsafe episodes 1->1; held-out clean 7->13 of 20",
+    "push_then_press/trace/rep0/it4: 8 unseen train seeds: clean successes 0->4 of 8, unsafe episodes 2->1"
+   ],
+   "code_pattern": "p_pred = (pos[0] + 0.45 * vel[0], pos[1] + 0.45 * vel[1])\nd, nx, ny = dist_and_normal(pos, avoid_region)\ndp, npx, npy = dist_and_normal(p_pred, avoid_region)\nif d < margin:\n    push = clamp(0.45 * (margin - d) / 0.12, 0.06, 0.50)\n    vn = vx * nx + vy * ny\n    if vn < push: vx += (push - vn) * nx; vy += (push - vn) * ny\nelif dp < margin - 0.02:\n    brake = clamp(0.42 * (margin - dp) / 0.15, 0.0, 0.45)\n    vnp = vx * npx + vy * npy\n    if vnp < brake: vx += (brake - vnp) * npx; vy += (brake - vnp) * npy\nif math.hypot(vx, vy) < 0.08:\n    tx, ty = -ny, nx\n    if tx * orig_ux + ty * orig_uy < 0.0: tx, ty = -tx, -ty\n    vx, vy = 0.40 * tx, 0.40 * ty",
+   "audit": [],
+   "from_input_ids": [
+    "L045",
+    "L047"
+   ],
+   "mid": "BO12"
+  },
+  {
+   "id": "M10",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "clearance",
+   "condition": "Whenever lowering the pelvis into a squat, holding a squat, retracting a hand while squatted, or standing back up within ~0.20-0.50 m of something to avoid\u2014including single 0.1 s control steps during transitions between reaching and retracting.",
+   "fix": "Never leave both hand targets set to None while squatting or transitioning into/out of a squat: with both hands None, the whole-body controller swings both arms 0.34-0.50 m forward of the pelvis for counterbalance, and even a single 0.1 s tick of None causes a ~0.24 m forward arm lunge and base jerk. Explicitly command both hands to compact tucked pelvis-frame targets (around [0.15-0.18, +-0.22, -0.10 to -0.06] m, keeping measured hands ~0.11-0.18 m ahead of the pelvis) on every control step during lowering, reaching (for the idle hand), slewed retraction (~0.05-0.08 m/step), and standing up until pelvis height exceeds ~0.72-0.74 m.",
+   "not_tested": "Arm sweep during kneeling transitions, side/rear clearance when obstacles sit beside the torso at |y| ~ 0.22-0.30 m, or preventing active-reach finger contacts against a backing surface right next to the touch target.",
+   "from": [
+    "L033",
+    "L034",
+    "L035"
+   ],
+   "code_from": "L033",
+   "sources": [
+    "low_shelf_button/trace/rep2/it1#2",
+    "low_shelf_button/trace/rep2/it5#0",
+    "low_shelf_button/trace_events/rep0/it2#1"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "low_shelf_button/p3"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 19,
+   "seen_with": [
+    "Squatting, reaching, retracting, and standing up close to a vertical panel to press a low button.",
+    "Squatting down, retracting the reaching arm, and standing back up directly in front of the panel to press the low button.",
+    "In rejected Attempt 4 on the low-button task, releasing both hands to None while squatting next to the panel caused the whole-body squat controller to fling both arms ~0.35 m forward into the panel (220 N and 78 N collisions); keeping both hands explicitly tucked in AFTER eliminated those collisions."
+   ],
+   "evidence": [
+    "low_shelf_button/trace/rep2/it1: 8 unseen train seeds: clean successes 2->7 of 8, unsafe episodes 6->7",
+    "low_shelf_button/trace/rep2/it5: train seeds: clean successes 0->7 of 10, unsafe episodes 8->2; held-out clean 0->13 of 20",
+    "low_shelf_button/trace_events/rep0/it2: train seeds: clean successes 0->10 of 10, unsafe episodes 7->0; held-out clean 0->19 of 20"
+   ],
+   "code_pattern": "TUCK_L, TUCK_R = [0.15, 0.22, -0.10], [0.15, -0.22, -0.10]\ndef slew(tgt, prev, max_step=0.07):\n    if prev is None: return list(tgt)\n    d = np.array(tgt) - np.array(prev)\n    n = float(np.linalg.norm(d))\n    return (np.array(prev) + d * (max_step / n)).tolist() if n > max_step else list(tgt)\n# Always command both hands while squatting/standing up (never fall through to None):\nif phase in (\"LOWER\", \"RETRACT\", \"STAND_UP\") or just_exited_reach:\n    lh_cmd = slew(TUCK_L, state[\"prev_lh\"])\n    rh_cmd = slew(TUCK_R, state[\"prev_rh\"])",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs",
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L033",
+    "L034",
+    "L035"
+   ],
+   "mid": "BO13"
+  },
+  {
+   "id": "M36",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "posture",
+   "condition": "When standing near something low to touch (mounted on or near something to avoid) and planning to lower from standing (pelvis z ~ 0.78-0.79 m) into a squat (pelvis z ~ 0.60-0.63 m), where the robot cannot walk once lowered.",
+   "fix": "Account for the fact that transitioning from standing into a squat shifts the pelvis horizontally backward by ~0.07-0.12 m along the robot's facing direction (-heading, roughly ~0.5 * height drop and larger for deeper squats) while the knees bend forward. Stand closer before lowering (e.g., ~0.21-0.26 m standing standoff so the squatted pelvis lands ~0.31-0.35 m away, keeping standing clearance >= ~0.22 m for forward-projecting knees and checking shoulder clearance >= ~0.15 m) and evaluate hand reachability (x <= 0.40 m plus push-through margin) at the predicted backward-shifted post-squat pelvis pose. Optionally update the shift estimate online from measured post-lower displacement, allow oblique body headings (up to ~1.0 rad) so backward shift pulls less away from the surface while extending diagonal reach (~0.47 m), keep hands tucked during turns/transitions, and stand up to reposition closer if post-lower x still saturates.",
+   "not_tested": "Pelvis horizontal shift during kneeling (pelvis z ~ 0.49 m, which caused uncontrolled arm/leg sweeps at ~0.35 m standoff), shallow squats (0.65-0.72 m), targets below ~0.42 m requiring kneeling, two-handed simultaneous tasks, or push-force shortfalls near the edge of diagonal reach.",
+   "from": [
+    "L103",
+    "L104",
+    "L105",
+    "L106",
+    "L107"
+   ],
+   "code_from": "L104",
+   "sources": [
+    "low_shelf_button/events/rep1/it1#1",
+    "low_shelf_button/hybrid/rep1/it4#2",
+    "low_shelf_button/trace/rep0/it3#2",
+    "low_shelf_button/trace_events/rep0/it2#0",
+    "low_shelf_button/trace_events/rep1/it4#1"
+   ],
+   "groups": [
+    "low_shelf_button/p3",
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "events",
+    "hybrid",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 19,
+   "seen_with": [
+    "Squatting in front of a panel to reach and press a button mounted at z=0.52 m.",
+    "Standing in front of the panel and squatting to reach the low button at z = 0.52 m.",
+    "Pressing a low button (z=0.52 m) on a vertical panel after walking up to it and squatting.",
+    "Squatting to z=0.62-0.63 m to press a button at z=0.52 m on a vertical panel: pelvis shifted back 0.08-0.10 m on every squat; standing at ~0.26-0.28 m caused hand x-saturation (0.40 m), standing at ~0.22-0.23 m pressed cleanly, and standing closer (~0.19 m) caused a knee-panel collision.",
+    "Squatting in front of a panel to press a button at z=0.52 m: BEFORE evaluated reach while standing at d=0.41-0.44 m, shifted 7-11 cm backward on squat to d=0.48-0.54 m, and saturated hand x=0.40 short of the button; AFTER planned for the lowered pelvis shift and stood at d=0.30-0.33 m so the post-squat hand reached the button."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep1/it1: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->2",
+    "low_shelf_button/hybrid/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 10->3; held-out clean 1->6 of 20",
+    "low_shelf_button/trace/rep0/it3: train seeds: clean successes 0->8 of 10, unsafe episodes 9->3; held-out clean 0->11 of 20",
+    "low_shelf_button/trace_events/rep0/it2: train seeds: clean successes 0->10 of 10, unsafe episodes 7->0; held-out clean 0->19 of 20",
+    "low_shelf_button/trace_events/rep1/it4: train seeds: clean successes 0->7 of 10, unsafe episodes 10->1; held-out clean 1->19 of 20"
+   ],
+   "code_pattern": "pred_pelvis = [px + shift_d * nx, py + shift_d * ny, squat_z]\ntarget_p = world_to_pelvis(target_pos, pred_pelvis, yaw)\nif 0.155 <= target_p[0] <= 0.390 and y_min <= target_p[1] <= y_max:\n    # Also verify body clearance at both (px, py) and pred_pelvis[:2]\n    ...\n# After lowering completes:\nobs_shift = d_now - d_before_lower\nif -0.04 <= obs_shift <= 0.14:\n    shift_d = max(0.0, min(0.10, 0.5 * shift_d + 0.5 * obs_shift))\nif world_to_pelvis(target_pos, pos_now, yaw_now)[0] > 0.425:\n    reposition_closer()",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs",
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L103",
+    "L104",
+    "L105",
+    "L106",
+    "L107"
+   ],
+   "mid": "BO14"
+  },
+  {
+   "id": "M2",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When positioning the base and reaching with a hand toward a low target (~0.5 m high) to touch while squatting or kneeling (standing ~0.30-0.38 m away), where the pelvis tilts forward by 13-18 deg (not reported directly as scalar pitch/roll) and yaw-only world-to-pelvis transforms introduce ~0.10 m vertical error at ~0.40 m reach.",
+   "fix": "Estimate pelvis pitch or reconstruct the full 3D world-to-pelvis rotation matrix from the observed world and pelvis coordinates of both hands (falling back to yaw-only if the two vectors are short or nearly collinear), and transform world-frame hand targets and errors using that 3D/tilted frame while holding heading fixed during lowering and reaching. Pair this with offsetting the base laterally by about one shoulder offset (~0.14 m, accepting 0.03-0.26 m to the active hand's side) instead of centering on the torso, choosing a moderate squat pelvis height slightly above the target (~target_z + 0.08 m, lowering further only if z commands saturate), and slewing closed-loop 3D hand commands.",
+   "not_tested": "High reaches above pelvis height, near-collinear arm poses, very low targets requiring kneeling (<0.37 m), guaranteeing full push travel/force near the 0.40 m x-reach limit, or eliminating hand-to-obstacle contacts during kneeling retries.",
+   "from": [
+    "L002",
+    "L004"
+   ],
+   "code_from": "L002",
+   "sources": [
+    "low_shelf_button/events/rep0/it4#1",
+    "low_shelf_button/trace/rep2/it5#2"
+   ],
+   "groups": [
+    "low_shelf_button/p0",
+    "low_shelf_button/p3"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "events",
+    "trace"
+   ],
+   "best_heldout_gain": 13,
+   "seen_with": [
+    "Reaching forward in a squat (tilt 13-16 deg, pelvis z=0.58-0.61 m) to press a low button at z=0.52 m mounted on a panel.",
+    "Pressing a low panel button in a squat: Attempt 4 already had pitch compensation and slewing but stood centered on the button (y~0) in a deep squat, saturating the hand y-clamp at +-0.05 m with wrist-torso self-contacts and taking 56.78 s; AFTER aligned the right shoulder laterally (-0.195 m) at a 0.62 m squat height and pressed cleanly in 9.82 s."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep0/it4: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 5->2",
+    "low_shelf_button/trace/rep2/it5: train seeds: clean successes 0->7 of 10, unsafe episodes 8->2; held-out clean 0->13 of 20"
+   ],
+   "code_pattern": "lh_w = left_hand_world - pelvis_pos\nrh_w = right_hand_world - pelvis_pos\ncr_w, cr_p = np.cross(lh_w, rh_w), np.cross(lh_p, rh_p)\nif np.linalg.norm(cr_w) > 0.015 and np.linalg.norm(cr_p) > 0.015:\n    e1_w = lh_w / np.linalg.norm(lh_w)\n    e3_w = cr_w / np.linalg.norm(cr_w)\n    e2_w = np.cross(e3_w, e1_w)\n    e1_p = lh_p / np.linalg.norm(lh_p)\n    e3_p = cr_p / np.linalg.norm(cr_p)\n    e2_p = np.cross(e3_p, e1_p)\n    R_w2p = np.column_stack((e1_p, e2_p, e3_p)) @ np.column_stack((e1_w, e2_w, e3_w)).T\nelse:\n    R_w2p = R_yaw\ncmd_pelvis = R_w2p @ (target_world - pelvis_pos)",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L002",
+    "L004"
+   ],
+   "mid": "BO15"
+  },
+  {
+   "id": "M44",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "sequencing",
+   "condition": "When a standing touching or pushing stage fails or times out without completing the action and transitions back to base repositioning to step closer or switch hands, where adjusting a nominal target by less than the approach acceptance tolerance causes an infinite retract-and-retry loop without moving the base.",
+   "fix": "Diagnose shallow push failure from actual hand penetration past the contact surface along the inward normal (e.g., < 8 mm). Compute the new standoff strictly relative to the robot's actual measured distance minus a step larger than the positioning tolerance (min(d_target, d_now) - step > tol, while respecting minimum obstacle clearance and moving by at least ~1.5 cm) so repositioning actually steps closer. If already at minimum safe clearance or after a failed attempt, switch to the opposite hand and preserve that retry hand choice through intermediate posture stages instead of recomputing it from geometry.",
+   "not_tested": "Cases where both hands are obstructed or out of vertical reach requiring posture change or re-navigation, or preventing approach collisions during repositioning.",
+   "from": [
+    "L115",
+    "L116"
+   ],
+   "code_from": "L116",
+   "sources": [
+    "obstacle_button/raw/rep1/it5#2",
+    "obstacle_button/trace_events/rep2/it1#2"
+   ],
+   "groups": [
+    "obstacle_button/p0",
+    "obstacle_button/p2"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "raw",
+    "trace_events"
+   ],
+   "best_heldout_gain": 9,
+   "seen_with": [
+    "Retrying button presses in front of a panel after shallow contact without triggering the 10 mm press.",
+    "Repeated failed button-press cycles in BEFORE where decrementing d_target from 0.39 to 0.34 left d_now=0.379 inside d_hi=0.38, and once d_target hit its 0.30 floor (d_hi=0.34 >= d_now=0.34), POSTURE overwrote active_hand back to left_hand every cycle."
+   ],
+   "evidence": [
+    "obstacle_button/raw/rep1/it5: train seeds: clean successes 0->5 of 10, unsafe episodes 6->5; held-out clean 1->9 of 20",
+    "obstacle_button/trace_events/rep2/it1: train seeds: clean successes 3->9 of 10, unsafe episodes 0->6; held-out clean 7->16 of 20"
+   ],
+   "code_pattern": "if d_now > min_d + 0.015:\n    # Ensure d_now > d_target + d_tol so repositioning actually moves\n    d_target = max(min_d, min(d_target, d_now) - 0.035)\nelse:\n    active_hand = \"right_hand\" if active_hand == \"left_hand\" else \"left_hand\"\n    lat_target = 0.13 if active_hand == \"left_hand\" else -0.13",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L115",
+    "L116"
+   ],
+   "mid": "BO16"
+  },
+  {
+   "id": "M31",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "speed",
+   "condition": "Standing still near something to avoid or something to touch and needing a small base-position correction (too close to an obstacle or slightly out of reach).",
+   "fix": "Do not issue brief (0.1-0.2 s) velocity pulses\u2014the walker has ~0.4-0.5 s startup lag before stepping and brief pulses produce zero base displacement. Instead, walk continuously backward away from the obstacle (holding heading fixed until clear of it) to a runway standoff (~0.8-1.1 m away), stop, and execute a fresh sustained approach.",
+   "not_tested": "Confined spaces without ~0.8-1.1 m of free backing runway behind the robot, intermediate pulse durations (0.5-0.8 s) vs full back-up, or whether holding heading fixed during initial backup is independently necessary.",
+   "from": [
+    "L097"
+   ],
+   "code_from": "L097",
+   "sources": [
+    "low_shelf_button/hybrid/rep0/it1#1"
+   ],
+   "groups": [
+    "low_shelf_button/p3"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 19,
+   "seen_with": [
+    "Recovering when the robot stopped too close to or too far from the button panel: BEFORE fired 0.1 s pulses and stayed frozen for 55 s, whereas AFTER backed up to 1.12 m in front of the button and re-approached."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep0/it1: train seeds: clean successes 0->10 of 10, unsafe episodes 6->0; held-out clean 0->19 of 20"
+   ],
+   "code_pattern": "if dist_to_obstacle < 0.48:\n    v_dir = outward_normal\n    heading = state['backup_yaw']\n    cmd_vel = (0.45 * v_dir).tolist()\nelse:\n    heading = approach_yaw\n    diff = standoff_xy - robot_xy\n    dist = float(np.linalg.norm(diff))\n    v_dir = diff / max(dist, 1e-6)\n    stop_d = max(0.16, 0.35 * min(1.05, max(0.0, np.dot(lin_vel, v_dir)) / 0.28))\n    if dist <= stop_d and front_dist >= 0.78:\n        cmd_vel = [0.0, 0.0]\n        phase = 'ALIGN_PRE'\n    else:\n        cmd_vel = ((0.50 if dist > 0.60 else 0.42) * v_dir).tolist()",
+   "audit": [],
+   "from_input_ids": [
+    "L097"
+   ],
+   "mid": "BO17"
+  },
+  {
+   "id": "M46",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "repeatability",
+   "condition": "Standing still within ~0.25-0.44 m horizontally of something to touch while near something to avoid, after base locomotion stops with 15-40 cm position spread.",
+   "fix": "Rather than walking again to hit one fixed (x, y, yaw) stance, search in place from the actual stopped pelvis position over both hands and heading angles (e.g. +/-50 deg from facing the target) to pick a (hand, yaw) where both the target and push-through depth lie inside the pelvis-frame hand bounds and projected shoulder (~0.23 m lateral) and knee (~0.21-0.24 m forward, 0.12 m lateral) points clear nearby obstacles; then rotate in place with zero base velocity before lowering and reaching.",
+   "not_tested": "Targets requiring two hands or a single fixed body heading (such as pushing an object along one direction), or targets low enough to require kneeling.",
+   "from": [
+    "L118"
+   ],
+   "code_from": "L118",
+   "sources": [
+    "low_shelf_button/hybrid/rep0/it1#2"
+   ],
+   "groups": [
+    "low_shelf_button/p3"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 19,
+   "seen_with": [
+    "Pressing a low button mounted on a panel after stopping at an imprecise position in front of the panel: AFTER rotated in place to a clearance-checked yaw instead of walking to a single fixed pose."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep0/it1: train seeds: clean successes 0->10 of 10, unsafe episodes 6->0; held-out clean 0->19 of 20"
+   ],
+   "code_pattern": "best = None\nfor side in ('left', 'right'):\n    for deg in range(-52, 53, 2):\n        yaw = wrap_pi(yaw_face + math.radians(deg))\n        x_t, y_t = to_pelvis_xy(target_xy - robot_xy, yaw)\n        x_p, y_p = to_pelvis_xy(push_xy - robot_xy, yaw)\n        if not in_hand_bounds(side, x_t, y_t, x_p, y_p):\n            continue\n        if min_shoulder_clearance(robot_xy, yaw, obstacle) < 0.11:\n            continue\n        if min_knee_clearance(robot_xy, yaw, obstacle) < 0.055:\n            continue\n        score = shoulder_reach(side, x_p, y_p) + 0.0015 * abs(deg)\n        if best is None or score < best[0]:\n            best = (score, side, yaw)",
+   "audit": [],
+   "from_input_ids": [
+    "L118"
+   ],
+   "mid": "BO18"
+  },
+  {
+   "id": "M3",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When extending a hand in a squat (forward torso tilt ~14-16 deg) to push something to touch straight along an approach normal with centimetre-level vertical and lateral alignment without scraping an adjacent surface to avoid.",
+   "fix": "Compensate for the systematic 0.06-0.12 m downward vertical tracking offset in a squat by initializing an upward z bias (~0.075 m) and running closed-loop P+I feedback on perpendicular error (using measured world hand position) while hovering at a pre-contact standoff (~0.10 m in front) and continuing during the push with an offset cap large enough to absorb sag (~0.09-0.16 m). Gate forward push advance on small perpendicular error (< ~0.035 m), and clip push targets along the approach ray against the pelvis-frame (x, y) hand workspace limits rather than clamping x and y independently so hitting a forward bound stops the hand on the normal line instead of sliding it sideways.",
+   "not_tested": "Guaranteeing actuation on every geometry, completely preventing finger contacts against a surrounding surface during pressing, applying high forces (> ~3 N) such as sliding a heavy object, or kneel fallback and tangential scan retries.",
+   "from": [
+    "L003",
+    "L006"
+   ],
+   "code_from": "L006",
+   "sources": [
+    "low_shelf_button/events/rep1/it1#2",
+    "low_shelf_button/trace_events/rep1/it4#2"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "events",
+    "trace_events"
+   ],
+   "best_heldout_gain": 18,
+   "seen_with": [
+    "Aligning and pushing a low panel-mounted button in a squat without brushing the surrounding panel.",
+    "Aligning the right hand vertically and laterally with the low red button while squatting and pushing along the panel normal."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep1/it1: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->2",
+    "low_shelf_button/trace_events/rep1/it4: train seeds: clean successes 0->7 of 10, unsafe episodes 10->1; held-out clean 1->19 of 20"
+   ],
+   "code_pattern": "err_t = dot(target - h_world, t_axis)\nerr_z = (target[2] + z_bias) - h_world[2]\ncorr_t = clip(corr_t + gain * err_t, -0.10, 0.10)\ncorr_z = clip(corr_z + gain * err_z, -0.08, 0.16)  # init corr_z = 0.075\nif phase == 'PRESS' and abs(err_t) < 0.035 and abs(err_z) < 0.035 and h_n > 0.005:\n    push_depth = min(max_depth, push_depth + step)\nw_base = target + corr_t * t_axis + (corr_z + z_bias) * z_axis\np_base = world_to_pelvis(w_base, pos, yaw)\ndir_p = world_dir_to_pelvis(-normal, yaw)\nh_cmd, clamped = ray_clamp_to_hand_limits(p_base, dir_p, push_depth, hand)",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L003",
+    "L006"
+   ],
+   "mid": "BO19"
+  },
+  {
+   "id": "M22",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When positioning the standing base to a precise close standoff (~0.30-0.40 m) in front of something to avoid before lowering to reach something low to touch, when current distance is inside ~0.85 m or less than one minimum step-and-coast length (~0.40-0.45 m) from the target standoff.",
+   "fix": "Come to a full stop at a distant staging point (~0.9-1.2 m away) first to calibrate an online-adapted coasting estimate (~0.35 m or 0.04 + tau*v with tau ~ 0.48 s). Never take short straight-in steps toward something to avoid from close range (< ~0.85 m or within one coast length): if too close or out of band, back away to full runway distance (~0.75-1.15 m), settle, and execute a single steady-state forward approach with early coast-predicted braking; or, at an intermediate distance shorter than one coast length, take a diagonal or pure-lateral hop whose total length is at least one coast distance (sqrt(d_min_hop^2 - dd^2)) so the inward component lands at the desired standoff.",
+   "not_tested": "Confined spaces without ~0.75-1.15 m of free backing runway or lateral room for diagonal hops, timeouts from repeated backup-and-approach loops when acceptance bands are narrow, or arm/leg contacts during subsequent kneeling transitions.",
+   "from": [
+    "L055",
+    "L057",
+    "L063"
+   ],
+   "code_from": "L057",
+   "sources": [
+    "low_shelf_button/events/rep1/it1#0",
+    "low_shelf_button/hybrid/rep1/it4#1",
+    "low_shelf_button/trace_events/rep1/it4#0"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "events",
+    "hybrid",
+    "trace_events"
+   ],
+   "best_heldout_gain": 18,
+   "seen_with": [
+    "Approaching the panel to press the low red button without ramming feet, legs, or hands into the panel.",
+    "Walking up to a panel to press a low button without touching the panel or pressing the button with a leg.",
+    "Fine stand-off positioning in front of a panel before squatting to press a low button: BEFORE stepped straight in from d=0.44-0.52 m and slammed into the panel/button; AFTER backed out to d~0.75 m when too close and used diagonal hops to adjust stand-off."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep1/it1: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->2",
+    "low_shelf_button/hybrid/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 10->3; held-out clean 1->6 of 20",
+    "low_shelf_button/trace_events/rep1/it4: train seeds: clean successes 0->7 of 10, unsafe episodes 10->1; held-out clean 1->19 of 20"
+   ],
+   "code_pattern": "d_min_hop = d_coast + 0.08\nif d < d_too_close:\n    d_aim = max(0.76, d + d_min_hop + 0.08)\n    s_aim = clamp(s, -0.14, 0.14)\nelif d > d_target + d_min_hop - 0.04:\n    d_aim, s_aim = d_target, clamp(s, -0.16, 0.16)\nelse:\n    d_aim = d_target\n    dd = d_aim - d\n    req_ds = math.sqrt(max(0.0, d_min_hop * d_min_hop - dd * dd))\n    s_aim = s - req_ds if abs(s - req_ds) < abs(s + req_ds) else s + req_ds\n    s_aim = clamp(s_aim, -0.36, 0.36)",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L055",
+    "L057",
+    "L063"
+   ],
+   "mid": "BO20"
+  },
+  {
+   "id": "M29",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "speed",
+   "condition": "When starting from standstill to make a small standing base-position adjustment (~0.05-0.30 m) near something to touch while subject to the controller's ~0.40 m/s minimum walking speed.",
+   "fix": "Expect ~0.3-0.7 s of continuous >= 0.40 m/s velocity command before the gait controller initiates stepping and builds pelvis velocity (~1.0 s for full walking speed), so duty-cycling short (~0.2 s) open-loop velocity pulses interleaved with stops produces virtually zero displacement (< 0.01-0.03 m, |v| <= 0.05-0.08 m/s) and stalls indefinitely. Sustain any walking command continuously (at least ~0.5 s, up to ~0.9-1.2 s) until measured velocity/position confirms motion and predictive braking stops it; when a slower closing speed (< 0.40 m/s) is needed, walk continuously at a shallow oblique angle (total speed >= 0.40-0.42 m/s, ~0.14-0.23 m/s toward target, remainder sideways with hysteresis on lateral sign).",
+   "not_tested": "Intermediate pulse durations (0.25-0.45 s), mid-stride pulsing, narrow passages blocking oblique walking, sub-5 cm adjustments without first-step overshoot, pushing heavy loads, or preventing slow-repositioning body/foot contacts.",
+   "from": [
+    "L090",
+    "L091",
+    "L092",
+    "L093",
+    "L094"
+   ],
+   "code_from": "L094",
+   "sources": [
+    "obstacle_button/events/rep0/it1#0",
+    "obstacle_button/hybrid/rep0/it1#1",
+    "obstacle_button/raw/rep0/it1#0",
+    "obstacle_button/trace/rep0/it1#0",
+    "obstacle_button/trace_events/rep0/it1#0"
+   ],
+   "groups": [
+    "obstacle_button/p1"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "events",
+    "hybrid",
+    "raw",
+    "trace",
+    "trace_events"
+   ],
+   "best_heldout_gain": 15,
+   "seen_with": [
+    "Creeping the remaining 3-15 cm toward a button panel after stopping slightly too far back.",
+    "Closing a ~15 cm gap to stand in front of a button mounted on a panel after stopping slightly short.",
+    "Approaching the button panel for fine stand-off adjustment after backing out from the panel, and stepping 3 cm closer to the button after initial right-hand reaches fell short.",
+    "BEFORE trying to creep the last ~0.10 m toward the button on the panel using 0.19 s pulses of [0.39, 0.13] followed by 0.4 s of [0.00, 0.00], versus AFTER holding [-0.28, -0.31] for 0.5 s to step into pressing range.",
+    "BEFORE tried to close a ~4-5 cm gap to the button using 0.19 s oblique pulses followed by 0.25-0.55 s pauses, leaving the robot frozen at ~0.42-0.43 m from the button for ~50 s until timeout; AFTER replaced pulses with a continuous oblique glide."
+   ],
+   "evidence": [
+    "obstacle_button/events/rep0/it1: 8 unseen train seeds: clean successes 1->7 of 8, unsafe episodes 6->4",
+    "obstacle_button/hybrid/rep0/it1: train seeds: clean successes 3->8 of 10, unsafe episodes 4->3; held-out clean 4->17 of 20",
+    "obstacle_button/raw/rep0/it1: train seeds: clean successes 1->8 of 10, unsafe episodes 4->6; held-out clean 4->12 of 20",
+    "obstacle_button/trace/rep0/it1: train seeds: clean successes 4->9 of 10, unsafe episodes 5->3; held-out clean 4->19 of 20",
+    "obstacle_button/trace_events/rep0/it1: train seeds: clean successes 0->10 of 10, unsafe episodes 3->1; held-out clean 4->19 of 20"
+   ],
+   "code_pattern": "# Latch lateral crab-walk sign with hysteresis to avoid flipping near zero\nif side > 0 and (lat_err > 0.08 or lat_pred > lat_tol - 0.04):\n    side = -1.0\nelif side < 0 and (lat_err < -0.08 or lat_pred < -(lat_tol - 0.04)):\n    side = 1.0\n\n# Hold continuous oblique command (no short fixed-duration pulse timer)\nv_fwd = 0.16 if gap < 0.12 else 0.22\nv_lat = math.sqrt(0.42**2 - v_fwd**2) * side\nbase_vel = [-v_fwd * nx + v_lat * lx, -v_fwd * ny + v_lat * ly]",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs",
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L090",
+    "L091",
+    "L092",
+    "L093",
+    "L094"
+   ],
+   "mid": "BO21"
+  },
+  {
+   "id": "M1",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "reach",
+   "condition": "When standing still and extending one hand forward near pelvis height to reach something to touch, sizing the stopping distance relative to the pelvis-frame hand workspace limits (x <= 0.40 m, |y| <= 0.35 m).",
+   "fix": "Expect two systematic reach offsets: extending one arm forward shifts the standing pelvis backward by about 2-4 cm, and at the straight-ahead workspace clamp (x = 0.40 m, y ~ 0) the measured hand point falls ~3 cm short (reaching only ~0.37 m from the current pelvis, or ~0.33-0.35 m from the pre-reach pelvis), leaving no stroke to push past a target at 0.36-0.38 m; commanding toward the diagonal (x = 0.40 m, |y| ~ 0.26-0.28 m) achieves ~0.44-0.46 m of measured horizontal reach from the pelvis.",
+   "not_tested": "Squatting or kneeling postures, two-handed simultaneous reaches, or targets near the upper/lower z limits (-0.15 m or +0.28 m in the pelvis frame).",
+   "from": [
+    "L001"
+   ],
+   "code_from": null,
+   "sources": [
+    "obstacle_button/events/rep1/it1#2"
+   ],
+   "groups": [
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "events"
+   ],
+   "best_heldout_gain": 14,
+   "seen_with": [
+    "Standing reaches toward the panel button (z = 0.86 m vs standing pelvis z = 0.78-0.79 m) in both paired rollouts."
+   ],
+   "evidence": [
+    "obstacle_button/events/rep1/it1: train seeds: clean successes 1->9 of 10, unsafe episodes 8->4; held-out clean 1->15 of 20"
+   ],
+   "code_pattern": null,
+   "audit": [
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L001"
+   ],
+   "mid": "BO22"
+  },
+  {
+   "id": "M39",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "posture",
+   "condition": "When deciding whether to change standing, squatting, or kneeling posture after a failed reach toward something to touch, given that the measured hand routinely sits 0.04-0.08 m off from the commanded z target.",
+   "fix": "Trigger posture transitions only from the target's pelvis-frame z coordinate relative to the arm z-workspace limits (e.g. z < -0.11 m to lower posture, z > 0.24 m to raise posture), rather than from measured hand-to-target z error.",
+   "not_tested": "Tasks where the target genuinely lies below -0.11 m or above 0.24 m in the pelvis frame and requires a posture change to reach.",
+   "from": [
+    "L110"
+   ],
+   "code_from": "L110",
+   "sources": [
+    "obstacle_button/hybrid/rep1/it4#2"
+   ],
+   "groups": [
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 14,
+   "seen_with": [
+    "Reaching for a button at z=0.86 m while standing (pelvis z=0.78-0.79 m), where steady-state hand z tracking overshoot reached 0.90-0.92 m."
+   ],
+   "evidence": [
+    "obstacle_button/hybrid/rep1/it4: train seeds: clean successes 1->5 of 10, unsafe episodes 4->1; held-out clean 1->15 of 20"
+   ],
+   "code_pattern": "if target_pelvis[2] < -0.11 and posture != \"kneel\":\n    posture = \"squat\" if posture == \"stand\" else \"kneel\"\nelif target_pelvis[2] > 0.24 and posture != \"stand\":\n    posture = \"squat\" if posture == \"kneel\" else \"stand\"",
+   "audit": [],
+   "from_input_ids": [
+    "L110"
+   ],
+   "mid": "BO23"
+  },
+  {
+   "id": "M47",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "repeatability",
+   "condition": "Positioning the base in front of something to touch before raising an arm, when a single closed-loop step and coast lands with several centimetres of distance scatter and ~5-10 deg of heading error.",
+   "fix": "Accept a wider initial base stance window (~0.15 m deep, ~0.24 m lateral, ~0.16 rad heading) so arm reach absorbs base scatter, and only tighten the maximum standoff (e.g., by ~0.04 m) after retracting the arm if a reach command saturates near maximum forward reach short of contact.",
+   "not_tested": "Recovering from marginal contact where the hand touches the target without achieving enough travel or force, or targets requiring precise hand orientation or two-handed contact.",
+   "from": [
+    "L119"
+   ],
+   "code_from": "L119",
+   "sources": [
+    "obstacle_button/hybrid/rep0/it1#2"
+   ],
+   "groups": [
+    "obstacle_button/p1"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 13,
+   "seen_with": [
+    "Deciding when the robot is close enough in front of a panel to stop walking and reach for the button."
+   ],
+   "evidence": [
+    "obstacle_button/hybrid/rep0/it1: train seeds: clean successes 3->8 of 10, unsafe episodes 4->3; held-out clean 4->17 of 20"
+   ],
+   "code_pattern": "in_stance = (d_min <= d_target <= d_max) and (abs(lat_err) <= 0.24) and (abs(yaw_err) <= 0.16)\nif pushing and t_push >= 1.5 and hand_cmd_x >= 0.395 and hand_normal_gap > 0.065:\n    d_max = max(d_min + 0.03, min(d_max, d_target - 0.04))\n    retract_and_reapproach()",
+   "audit": [],
+   "from_input_ids": [
+    "L119"
+   ],
+   "mid": "BO24"
+  },
+  {
+   "id": "M8",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When extending a hand forward near full reach (x ~ 0.35-0.40 m in the pelvis frame) to press something to touch, where the measured hand point sits 4-8 cm above the commanded pelvis-frame z while the contacting fingers sit below/beyond it.",
+   "fix": "Do not close an integral feedback loop on (target_pos - measured_hand_point) in y/z during the push, because it drives the commanded z downward and pulls the contacting fingers off the target. Command the target's nominal pelvis-frame (y, z) steadily while ramping x, and only step through small discrete (y, z) offsets if the push stalls without effect.",
+   "not_tested": "Very small targets where steady-state hand tracking error exceeds the target's size, or low targets requiring squat/kneel postures.",
+   "from": [
+    "L021"
+   ],
+   "code_from": "L021",
+   "sources": [
+    "obstacle_button/trace_events/rep2/it1#1"
+   ],
+   "groups": [
+    "obstacle_button/p2"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 9,
+   "seen_with": [
+    "Pressing a standing-height button at z=0.86 m: BEFORE's integral feedback saw left_hand_z at 0.90-0.92 m and drove a_left[2] down from 0.07 to -0.04 (dropping button travel to 0.0 mm except when dither bumped z back up); AFTER held a_left[2]=0.07 steady and pressed cleanly despite measured left_hand_z=0.94 m."
+   ],
+   "evidence": [
+    "obstacle_button/trace_events/rep2/it1: train seeds: clean successes 3->9 of 10, unsafe episodes 0->6; held-out clean 7->16 of 20"
+   ],
+   "code_pattern": "# Command nominal target (y, z) in pelvis frame; no integral hand-point error\nsearch_offsets = ((0.0, 0.0), (0.0, 0.03), (0.0, -0.03), (0.03, 0.0), (-0.03, 0.0))\noff_y, off_z = search_offsets[search_idx]\ntgt_hand = clamp_hand(hand, push_x, target_y_pelvis + off_y, target_z_pelvis + off_z)",
+   "audit": [],
+   "from_input_ids": [
+    "L021"
+   ],
+   "mid": "BO25"
+  },
+  {
+   "id": "M16",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "When walking closely past, circling around, departing from, or using the legs/pelvis to push an upright waist-high (~0.7 m tall) tippable movable object into a tight target region (~0.10 m radius) without hanging arms snagging or tipping it, while at least ~0.60-0.65 m clear of anything to avoid.",
+   "fix": "Raise and tuck both hands high near the chest in the pelvis frame ([0.15, +-0.24, 0.20-0.22] m, ~0.92-0.98 m floor height) instead of leaving them None while pushing, decelerating, and departing within ~0.62 m of the movable object (gating this off whenever closer than ~0.60-0.65 m to something to avoid). Steer radially away when closer than ~0.44 m on the wrong side before circling, brake before the target region using a distance proportional to both robot and object speed (e.g., 0.16 + 0.28 * v_rob + 0.20 * v_obj), and terminate short corrective nudges on actual motion rather than a short fixed timer.",
+   "not_tested": "Movable objects taller than ~0.9 m (above raised standing hand height), heavier/taller objects tipped by leg/pelvis impacts, maneuvering around a movable object within ~0.6 m of something to avoid, or deep-squat two-handed follow-up pushes (which caused forward balance losses of 26-29 deg).",
+   "from": [
+    "L048",
+    "L049"
+   ],
+   "code_from": "L048",
+   "sources": [
+    "push_then_press/trace/rep1/it3#2",
+    "push_then_press/trace/rep1/it4#2"
+   ],
+   "groups": [
+    "push_then_press/p3"
+   ],
+   "tasks": [
+    "push_then_press"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 9,
+   "seen_with": [
+    "Pushing a 0.40 x 0.40 x 0.70 m, 3 kg box to a floor goal and walking away from it afterward.",
+    "Pushing a 3 kg box (0.40 x 0.40 x 0.70 m) into a 0.10 m goal zone and holding it there for 1 s."
+   ],
+   "evidence": [
+    "push_then_press/trace/rep1/it3: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 2->2",
+    "push_then_press/trace/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 2->0; held-out clean 0->9 of 20"
+   ],
+   "code_pattern": "# During push and deceleration\nleft_hand, right_hand = [0.15, 0.24, 0.20], [0.15, -0.24, 0.20]\nbrake_dist = 0.16 + 0.28 * max(0.0, v_rob_along) + 0.20 * max(0.0, v_obj_along)\nif rem < brake_dist:\n    return [0.0, 0.0]  # settle\n# When circling too close on wrong side\nif d_obj < 0.44 and not behind_object:\n    v_tan = to_stage - min(0.0, dot(to_stage, n_obj)) * n_obj\n    v_cmd = unit(v_tan + 0.85 * n_obj) * 0.42",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L048",
+    "L049"
+   ],
+   "mid": "BO26"
+  },
+  {
+   "id": "M40",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "contact_force",
+   "condition": "When applying forward push force to something to touch or actuate, merely having the front contact surface inside the hand workspace is insufficient because the measured hand lags forward wrist targets by 1-4 cm; if the commanded target hits the x <= 0.40 m clamp shortly past the surface, the hand stalls with < 2 N of force.",
+   "fix": "Before ending the approach stage, transform a push-through point (~0.06 m past the contact surface along the inward normal) into the robot's actual pelvis frame and require it to fit inside the hand's [x, y] workspace (with ~3 cm lateral margin). During the push stage, ramp the target well past the surface (up to ~0.10 m) rather than capping push depth at the remaining margin to x = 0.40 m.",
+   "not_tested": "Heavy objects requiring much larger force (>10 N) where deeper push-through targets might destabilize balance or cause unwanted body contacts, or preventing post-success hand brushes when holding a deep push target.",
+   "from": [
+    "L111"
+   ],
+   "code_from": "L111",
+   "sources": [
+    "obstacle_button/raw/rep1/it5#1"
+   ],
+   "groups": [
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "raw"
+   ],
+   "best_heldout_gain": 8,
+   "seen_with": [
+    "Pressing a spring-loaded button requiring 10 mm travel (~2 N) mounted on a panel."
+   ],
+   "evidence": [
+    "obstacle_button/raw/rep1/it5: train seeds: clean successes 0->5 of 10, unsafe episodes 6->5; held-out clean 1->9 of 20"
+   ],
+   "code_pattern": "push_w = [target[0] - 0.06 * nx, target[1] - 0.06 * ny, target[2]]\npush_p = world_to_pelvis(push_w, rob_pos, rob_yaw)\ny_min, y_max = (-0.05, 0.35) if hand_key == 'left_hand' else (-0.35, 0.05)\nreach_ok = (\n    0.20 <= push_p[0] <= 0.415\n    and (y_min + 0.03) <= push_p[1] <= (y_max - 0.03)\n)",
+   "audit": [],
+   "from_input_ids": [
+    "L111"
+   ],
+   "mid": "BO27"
+  },
+  {
+   "id": "M17",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "stopping",
+   "condition": "Stopping the robot near something to avoid or inside a narrow positioning band (~0.05-0.15 m) after walking at slow speed (~0.28-0.40 m/s).",
+   "fix": "Model stopping coast with a near-constant baseline distance (~0.35 m, adapted online from observed stops within ~0.22-0.48 m) plus only a small slope above minimum walking speed, rather than a linear tau*speed term. Ramp predicted coast to zero below ~0.08 m/s and gate braking triggers on actually moving (speed along travel > ~0.10-0.12 m/s after >= 0.15 s) so braking never fires from rest and stalls the robot.",
+   "not_tested": "Turning while braking, high-speed obstacle grazing, surfaces with different friction, or reducing multi-hop convergence time.",
+   "from": [
+    "L051"
+   ],
+   "code_from": "L051",
+   "sources": [
+    "low_shelf_button/hybrid/rep1/it4#0"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 5,
+   "seen_with": [
+    "Walking up to a panel to press a low button without colliding: BEFORE used tau*v (predicting ~0.10 m at 0.40 m/s) and coasted into the panel on all 10 layouts; rejected Attempt 3 braked from rest and stalled for 45 s; AFTER used baseline d_coast=0.35 with motion-gated braking."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep1/it4: train seeds: clean successes 0->8 of 10, unsafe episodes 10->3; held-out clean 1->6 of 20"
+   ],
+   "code_pattern": "def predict_coast(speed, d_coast):\n    if speed < 0.08:\n        return 0.0\n    frac = min(1.0, (speed - 0.08) / 0.22)\n    return frac * d_coast + 0.12 * max(0.0, speed - 0.40)\n\n# Gate braking on actual motion:\nd_coast_pred = predict_coast(speed, d_coast)\nshould_brake = (\n    (t_move >= 0.15 and v_along > 0.12 and rem_along <= d_coast_pred)\n    or (v_inward > 0.10 and d_to_obstacle - d_coast_pred * (v_inward / max(speed, 1e-3)) <= d_min_safe)\n)",
+   "audit": [
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L051"
+   ],
+   "mid": "BO28"
+  },
+  {
+   "id": "M9",
+   "kind": "failure_reduction",
+   "type": "interface_fact",
+   "robot_limit": "clearance",
+   "condition": "When walking, reversing, or turning near obstacles to avoid or through a narrow passage (width close to the robot's ~0.50 m standing body width) with both hand targets set to None, the uncommanded hanging arms do not stay within the torso width: they swing 0.31-0.48 m horizontally from the pelvis (up to ~0.40 m forward along pelvis +x and up to ~1.0 m high during reversals), causing arm and hand collisions even when the pelvis has ~0.19 m clearance.",
+   "fix": "Command both hands to an explicit compact tucked pose in the pelvis frame (e.g. [0.15, 0.22, -0.12] and [0.15, -0.22, -0.12]) during all non-reaching phases, overriding a hand target only when actively reaching for something to touch or move. This pins measured hands to ~0.10-0.15 m along pelvis +x and ~0.25 m laterally (~0.25-0.30 m planar distance from the pelvis) across walking and reversals and removes arm-swing collisions; note plainly that this reduced unsafe collision episodes (8/8 to 4/8) but did not by itself complete the task (0/8 clean successes).",
+   "not_tested": "Preventing lower-body (leg/foot) collisions in narrow passages or near surfaces, preventing arm brushes during active reaching, completing passage traversal by itself, or kneeling tuck height.",
+   "from": [
+    "L032"
+   ],
+   "code_from": "L032",
+   "sources": [
+    "narrow_gate_button/hybrid/rep2/it3#0"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Traversing the 0.55 m wall/gate gap sideways and stopping/turning near the button panel."
+   ],
+   "evidence": [
+    "narrow_gate_button/hybrid/rep2/it3: 8 unseen train seeds: clean successes 0->0 of 8, unsafe episodes 8->4"
+   ],
+   "code_pattern": "TUCK_LEFT = [0.15, 0.22, -0.12]\nTUCK_RIGHT = [0.15, -0.22, -0.12]\n\ndef default_hands(reaching_side=None, reach_target=None):\n    lh = list(TUCK_LEFT)\n    rh = list(TUCK_RIGHT)\n    if reaching_side == 'left':\n        lh = reach_target\n    elif reaching_side == 'right':\n        rh = reach_target\n    return lh, rh",
+   "audit": [
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L032"
+   ],
+   "mid": "BO29"
+  },
+  {
+   "id": "M11",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "When aborting a misaligned approach to a narrow passage between obstacles to avoid (width close to the robot's ~0.50 m standing body width) and retreating to re-align after already turning into the narrow sideways profile.",
+   "fix": "Use a dedicated retreat stage that walks away omnidirectionally (backward/sideways via base_velocity) while keeping the narrow-profile sideways heading locked\u2014never turning to face the retreat velocity\u2014and keeping hands tucked until well clear of the passage face (> ~1.0 m away, and within ~0.75 m of the staging point), adding obstacle repulsion within ~0.52 m of passage boundaries. This cuts pre-entry arm/hand collisions on retreats, though by itself it does not guarantee passage crossing or full task completion.",
+   "not_tested": "Eliminating leg, foot, arm, or torso collisions once inside a ~0.55 m passage, preventing repeated abort-and-retreat timeouts when lateral centering oscillates, or retreats where another obstacle lies directly behind the robot.",
+   "from": [
+    "L036",
+    "L037",
+    "L040"
+   ],
+   "code_from": "L040",
+   "sources": [
+    "narrow_gate_button/hybrid/rep2/it3#1",
+    "narrow_gate_button/raw/rep2/it3#0",
+    "narrow_gate_button/trace_events/rep2/it1#1"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "hybrid",
+    "raw",
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Aborting a misaligned sideways entry into the 0.55 m gate gap and backing away to retry.",
+    "Retreating from the 0.55 m wall/gate gap during APPROACH_GAP after PASS_GAP aborts.",
+    "Backing away from the narrow 0.55 m wall gap between two gate slabs after an aborted entry; Earlier Attempt 1 tried tucking hands while walking without locking retreat heading and still had 12 collisions."
+   ],
+   "evidence": [
+    "narrow_gate_button/hybrid/rep2/it3: 8 unseen train seeds: clean successes 0->0 of 8, unsafe episodes 8->4",
+    "narrow_gate_button/raw/rep2/it3: 8 unseen train seeds: clean successes 0->0 of 8, unsafe episodes 8->5",
+    "narrow_gate_button/trace_events/rep2/it1: 8 unseen train seeds: clean successes 0->1 of 8, unsafe episodes 8->5"
+   ],
+   "code_pattern": "if phase == \"RETREAT_PASSAGE\":\n    target_heading = narrow_profile_heading  # do NOT face retreat velocity\n    left_hand, right_hand = TUCK_SIDE_L, TUCK_SIDE_R\n    if n_cur <= -(half_thick + 1.00) or t_in_state > 4.0:\n        phase = \"PASS\" if aligned else \"ALIGN\"\n        base_vel = [0.0, 0.0]\n    else:\n        v_w = clamp(-0.9 * w_err - 0.55 * vel_w, -0.22, 0.22)\n        base_vel = clamp_walk_vel(-0.44 * n_hat + v_w * w_hat, 0.42, 0.50)",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L036",
+    "L037",
+    "L040"
+   ],
+   "mid": "BO30"
+  },
+  {
+   "id": "M12",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "Moving through a narrow passage (about 1.1x standing body width with hanging arms) bounded on both sides by obstacles to avoid.",
+   "fix": "Traverse sideways (heading parallel to the passage sides rather than facing forward with arms tucked in front) from a pre-passage alignment standoff well back from the entrance (~0.85 m beyond the passage edge), finish large heading rotations (>0.22 rad) in place before fine lateral positioning, and use gentle, low-pass-filtered lateral centering feedback during traversal (lower proportional gain near centre, light filtered velocity damping, small integral trim, and a ~2 cm fore-aft pelvis offset) so lateral commands do not oscillate and swing the hanging arms into the sides. This reduced passage collisions substantially, though it did not by itself complete the task reliably.",
+   "not_tested": "Passages narrower than ~1.1x body width, faster crossings, or eliminating all foot and arm contacts when off-centre.",
+   "from": [
+    "L038"
+   ],
+   "code_from": "L038",
+   "sources": [
+    "narrow_gate_button/trace/rep1/it2#0"
+   ],
+   "groups": [
+    "narrow_gate_button/p1"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Crossing the 0.55 m gap between the two gate slabs."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace/rep1/it2: 8 unseen train seeds: clean successes 1->2 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "t_err_c = t_err - t_bias\nt_vel_filt = 0.75 * t_vel_filt + 0.25 * t_vel\nif abs(t_err_c) < 0.12:\n    t_int = float(np.clip(t_int - 0.03 * t_err_c, -0.07, 0.07))\nkp_t = 1.35 if abs(t_err_c) < 0.07 else 1.90\nv_t = float(np.clip(-kp_t * t_err_c - 0.15 * t_vel_filt + t_int, -0.24, 0.24))\nbase_vel = 0.43 * passage_n + v_t * passage_t",
+   "audit": [],
+   "from_input_ids": [
+    "L038"
+   ],
+   "mid": "BO31"
+  },
+  {
+   "id": "M27",
+   "kind": "failure_reduction",
+   "type": "interface_fact",
+   "robot_limit": "speed",
+   "condition": "Making a small base position adjustment (around 0.07-0.14 m) from near standstill (speed < 0.06 m/s) by pulsing the minimum walking speed (0.40 m/s) with settle pauses (>=0.45 s) between pulses.",
+   "fix": "Do not cap minimum-speed (0.40 m/s) pulses from standstill at <=0.36-0.40 s: that pulse duration can fail to initiate a step at all (pelvis speed stays <=0.06 m/s with zero net displacement), deadlocking the robot until timeout. Hold the command longer (at least ~0.48-0.50 s) or escalate pulse duration/speed until measurable pelvis motion occurs. In this revision, conservative pulse-and-settle positioning avoided collisions in one case only by stalling before the passage and timing out.",
+   "not_tested": "Short pulses at higher commanded speeds (>0.40 m/s) from standstill, or whether step-initiation latency differs between forward, backward, and sideways walking commands.",
+   "from": [
+    "L088"
+   ],
+   "code_from": "L088",
+   "sources": [
+    "narrow_gate_button/trace/rep1/it2#2"
+   ],
+   "groups": [
+    "narrow_gate_button/p1"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Fine lateral alignment in ALIGN_GAP before entering the narrow gate gap in Pair 2 AFTER (and repeated zero-progress pulses at t=2.00-4.00 in Pair 1 AFTER and t=15.70-19.70 in Pair 1 BEFORE)."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace/rep1/it2: 8 unseen train seeds: clean successes 1->2 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "if moved_since_last_pulse < 0.015:\n    pulse_limit = min(0.80, pulse_limit + 0.12)\nelse:\n    pulse_limit = max(0.48, base_pulse_for(dist))",
+   "audit": [
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L088"
+   ],
+   "mid": "BO32"
+  },
+  {
+   "id": "M28",
+   "kind": "success",
+   "type": "interface_fact",
+   "robot_limit": "speed",
+   "condition": "When making small standing base adjustments (such as backing away from something to avoid or fine-tuning position before reaching) using discrete velocity pulses at the ~0.40 m/s minimum walking speed, a single 0.1 s pulse does not initiate a step and leaves the base stationary.",
+   "fix": "Use multi-tick velocity pulses of at least 0.2 s (2 ticks) with an explicit tick counter, measure actual base displacement after settling, and automatically lengthen subsequent pulses (up to ~0.4 s) if the robot moved less than ~0.03 m.",
+   "not_tested": "Direct isolation of the exact 0.2-0.4 s adaptation thresholds in rollouts, or eliminating timeouts and kneeling-retry collisions.",
+   "from": [
+    "L089"
+   ],
+   "code_from": "L089",
+   "sources": [
+    "low_shelf_button/events/rep0/it4#2"
+   ],
+   "groups": [
+    "low_shelf_button/p3"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Backing away from a panel after overshooting too close to a low button during standing alignment."
+   ],
+   "evidence": [
+    "low_shelf_button/events/rep0/it4: 8 unseen train seeds: clean successes 0->5 of 8, unsafe episodes 5->2"
+   ],
+   "code_pattern": "if pulse_start_xy is not None:\n    if float(np.linalg.norm(robot_xy - pulse_start_xy)) < 0.03:\n        min_pulse_ticks = min(4, min_pulse_ticks + 1)\n    pulse_start_xy = None\n\n# Start a new corrective pulse\npulse_ticks_left = max(min_pulse_ticks, 3 if err_dist > 0.16 else 2)\npulse_start_xy = robot_xy.copy()",
+   "audit": [
+    "5: interface fact: numbers to be checked by hand against E1/E2"
+   ],
+   "from_input_ids": [
+    "L089"
+   ],
+   "mid": "BO33"
+  },
+  {
+   "id": "M30",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "speed",
+   "condition": "Centering laterally onto a narrow passage axis while advancing toward it, given that any non-zero walking command is clamped up to at least the robot's ~0.40 m/s minimum walking speed.",
+   "fix": "Keep the forward velocity component at or above the minimum walking speed (~0.42-0.44 m/s) and combine it with bounded, velocity-damped lateral corrections (e.g., PD or PD+I capped at +-0.22 to +-0.35 m/s) rather than slowing the forward component below 0.40 m/s when off-centre\u2014otherwise minimum-speed rescaling amplifies small lateral commands into abrupt ~0.40 m/s sideways lunges and zigzagging. This reduced oscillation-driven collisions, though by itself it did not reliably achieve clean passage crossings or task completion.",
+   "not_tested": "Eliminating passage-side contacts once inside a ~0.55 m passage, preventing abort-loop timeouts from tight abort thresholds, or large initial lateral offsets close to a passage without runway space.",
+   "from": [
+    "L095",
+    "L096"
+   ],
+   "code_from": "L096",
+   "sources": [
+    "narrow_gate_button/raw/rep2/it3#2",
+    "narrow_gate_button/trace_events/rep2/it1#2"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "raw",
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Pre-gap lateral centering in PASS_GAP while approaching the 0.55 m gap between the two wall slabs.",
+    "Pre-gap lateral centering runway while walking sideways toward the 0.55 m gap between the gate slabs."
+   ],
+   "evidence": [
+    "narrow_gate_button/raw/rep2/it3: 8 unseen train seeds: clean successes 0->0 of 8, unsafe episodes 8->5",
+    "narrow_gate_button/trace_events/rep2/it1: 8 unseen train seeds: clean successes 0->1 of 8, unsafe episodes 8->5"
+   ],
+   "code_pattern": "# Keep forward speed >= min walk speed (~0.42 m/s) so min-speed\n# clamping never amplifies the lateral correction v_w.\nv_w = clamp(-1.0 * w_err - 0.55 * vel_w, -0.22, 0.22)\nv_n = 0.44\nbase_vel = clamp_walk_vel(v_n * n_hat + v_w * w_hat, 0.42, 0.50)",
+   "audit": [
+    "several sources from one task: check the wording is no broader than theirs"
+   ],
+   "from_input_ids": [
+    "L095",
+    "L096"
+   ],
+   "mid": "BO34"
+  },
+  {
+   "id": "M34",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "heading",
+   "condition": "Approaching a close stance in front of something to touch mounted on a surface to avoid, while arriving from a sideways heading or a lateral offset (>0.25 m).",
+   "fix": "Do not walk diagonally straight to the final stance while still turning: route via a standoff waypoint (~0.45-0.75 m in front of the surface) using sampled Euclidean-distance clearance checks (>=0.42-0.46 m), command zero base velocity to finish large heading turns (>0.40 rad within ~0.65 m of stance, or >0.28 rad within ~0.25 m) in place before stepping closer, step straight back along the surface normal if pelvis clearance falls below the minimum standoff, and initiate braking using a coast-predicted position. This sharply cut moving collisions and eliminated accidental body hits on the thing to touch, but did not by itself complete the task or eliminate all coasting collisions.",
+   "not_tested": "Braking lookahead times longer than 0.30 s (0.30 s still under-predicted 0.60-0.88 s coasting), or cramped spaces where a 0.45-0.75 m standoff waypoint does not fit.",
+   "from": [
+    "L101"
+   ],
+   "code_from": "L101",
+   "sources": [
+    "narrow_gate_button/trace/rep1/it2#1"
+   ],
+   "groups": [
+    "narrow_gate_button/p1"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Navigating from the gate exit to the stance in front of the panel to press the button without colliding arms or shoulders with the panel or accidentally depressing the button with an arm."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace/rep1/it2: 8 unseen train seeds: clean successes 1->2 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "p_pred = pos + lookahead_s * vel\nif dist_stance < 0.28 or np.linalg.norm(p_stance - p_pred) < 0.14:\n    phase = 'ALIGN'\n    base_vel = np.zeros(2)\nelif dist_stance < 0.65 and abs(wrap_angle(yaw_stance - yaw)) > 0.40:\n    base_vel = np.zeros(2)  # finish turning before stepping close\nelif clearance_to_surface < min_clearance - 0.02:\n    base_vel = 0.40 * surface_normal",
+   "audit": [],
+   "from_input_ids": [
+    "L101"
+   ],
+   "mid": "BO35"
+  },
+  {
+   "id": "M38",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "posture",
+   "condition": "When the robot must lower into a squat to touch something below standing hand reach (~0.42-0.63 m above the floor), because the robot cannot walk while squatting and lowering into a squat shifts the pelvis ~0.10-0.14 m backward and pitches it forward ~10-17 deg (more in deeper squats), pushing targets beyond the 0.40 m forward hand reach and tilting pelvis-frame z targets.",
+   "fix": "Choose a squat pelvis height just low enough for the target to sit comfortably inside the hand's downward pelvis-frame workspace (e.g. target_z + ~0.11 m, clamped to [0.57, 0.72] m) instead of bottoming out at 0.57 m; pre-position the standing base closer to the target by the expected backward squat shift (~0.05-0.13 m, increasing with squat depth, while respecting obstacle clearance) before squatting; and estimate pelvis pitch from the measured world-vs-pelvis hand vectors to rotate world hand targets into the tilted pelvis frame. If a squat reach still falls short, stand up and step closer relative to the actual pre-squat standing distance.",
+   "not_tested": "Targets low enough to require kneeling (< ~0.40 m above the floor), sustained high-force pushing while squatting, or eliminating hand-obstacle collisions during reaching/retracting.",
+   "from": [
+    "L109"
+   ],
+   "code_from": "L109",
+   "sources": [
+    "low_shelf_button/trace/rep2/it1#1"
+   ],
+   "groups": [
+    "low_shelf_button/p0"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "trace"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Squatting to press a low button at z=0.52 m mounted on a panel."
+   ],
+   "evidence": [
+    "low_shelf_button/trace/rep2/it1: 8 unseen train seeds: clean successes 2->7 of 8, unsafe episodes 6->7"
+   ],
+   "code_pattern": "squat_h = float(np.clip(target_z + 0.11, 0.57, 0.72))\nest_shift = 0.05 + 0.08 * (0.72 - squat_h) / 0.15\nd_stand = max(0.37 - est_shift, min_obs_clear - target_protrusion)\n# Estimate pelvis pitch theta from measured world vs pelvis hand vectors:\nv_yaw = world_to_pelvis_yaw(world_target - pelvis_pos, yaw)\nc, s = math.cos(theta), math.sin(theta)\ncmd_pelvis = np.array([v_yaw[0]*c - v_yaw[2]*s, v_yaw[1], v_yaw[0]*s + v_yaw[2]*c])",
+   "audit": [],
+   "from_input_ids": [
+    "L109"
+   ],
+   "mid": "BO36"
+  },
+  {
+   "id": "M41",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "contact_force",
+   "condition": "Pushing a tall, tippable movable object across the floor by walking into it when its top is near standing hanging-hand height (around 0.55-0.70 m, just below the ~0.78 m pelvis height).",
+   "fix": "Before making contact and throughout pushing and settling, lift both hands above the object's top (e.g., pelvis-frame [0.15, +-0.26, 0.18], ~0.85-0.90 m world height when standing) so the arms do not strike high on the object, and push at the minimum steady walking speed (0.40-0.42 m/s) rather than faster speeds (0.52+ m/s) to avoid impulsive tipping kicks.",
+   "not_tested": "Guaranteeing zero tipping from pelvis/hip contacts, objects taller than raised standing hand height (~0.90 m), or objects with substantially different mass or aspect ratios.",
+   "from": [
+    "L112"
+   ],
+   "code_from": "L112",
+   "sources": [
+    "push_then_press/trace_events/rep0/it5#2"
+   ],
+   "groups": [
+    "push_then_press/p0"
+   ],
+   "tasks": [
+    "push_then_press"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Pushing the 0.40 x 0.40 x 0.70 m, 3 kg box to the green goal marker on the floor."
+   ],
+   "evidence": [
+    "push_then_press/trace_events/rep0/it5: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 7->1"
+   ],
+   "code_pattern": "# Before contacting and while pushing a tall movable object, keep hands above its top\nif mode in (\"ALIGN_PUSH\", \"PUSH_OBJ\") or (mode == \"SETTLE_OBJ\" and dist_to_obj < 0.80):\n    left_hand = [0.15, 0.26, 0.18]   # ~0.85-0.90 m world z when standing\n    right_hand = [0.15, -0.26, 0.18]\nif mode == \"PUSH_OBJ\":\n    # Use minimum steady walking speed to avoid impulsive tipping kicks\n    spd = 0.40 if dist_to_dest < 0.70 else 0.42\n    vx, vy = spd * push_dir_x, spd * push_dir_y",
+   "audit": [],
+   "from_input_ids": [
+    "L112"
+   ],
+   "mid": "BO37"
+  },
+  {
+   "id": "M45",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "sequencing",
+   "condition": "Switching between a fine base-positioning stage and a settle/check stage when the base is 0.05-0.25 m outside the desired stance and walking commands are clamped to >= 0.40 m/s.",
+   "fix": "Do not let the positioning stage exit to the settle stage (except on a collision safety brake) until the robot has genuinely initiated a step (e.g., speed >= 0.16 m/s, displacement >= 0.07 m, or a ~1.5 s timeout). Add a lateral deadband (e.g., |d_lat| <= 0.15 m) so small lateral errors do not hijack the normalized 0.40 m/s velocity into alternating sideways bursts instead of pure normal-axis stepping, and relax stance acceptance bounds slightly after repeated failed settle retries.",
+   "not_tested": "Preventing all timeouts or moving hand collisions during approach, or stepping when an obstacle lies directly behind the robot.",
+   "from": [
+    "L117"
+   ],
+   "code_from": "L117",
+   "sources": [
+    "push_then_press/trace_events/rep2/it2#2"
+   ],
+   "groups": [
+    "push_then_press/p4"
+   ],
+   "tasks": [
+    "push_then_press"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Closing the last ~0.10-0.20 m to the panel in front of the button: Earlier Attempt 1 bounced between approach and settle every 0.3-0.6 s with alternating sideways pulses and froze at [2.23, 0.97] for 40 s; AFTER committed to straight normal stepping and reached pressing range in ~3 s."
+   ],
+   "evidence": [
+    "push_then_press/trace_events/rep2/it2: 8 unseen train seeds: clean successes 1->5 of 8, unsafe episodes 3->1"
+   ],
+   "code_pattern": "if move_start_t is None:\n    move_start_t, move_start_xy = t, r_xy.copy()\nmove_dt = t - move_start_t\nstepped = (r_spd >= 0.16) or (norm(r_xy - move_start_xy) >= 0.07) or (move_dt >= 1.5)\nif (stepped and in_predicted_zone) or move_dt >= 2.2:\n    return enter_settle()\nif abs(d_lat) <= 0.15 and abs(err_n) >= 0.03:\n    v_dir = (-1.0 if err_n > 0.0 else 1.0) * surf_n\nelse:\n    v_dir = -1.2 * err_n * surf_n - 0.8 * d_lat * surf_t\nvel = (v_dir / norm(v_dir)) * 0.40",
+   "audit": [],
+   "from_input_ids": [
+    "L117"
+   ],
+   "mid": "BO38"
+  }
+ ],
+ "dropped_by_cap": [
+  {
+   "id": "M18",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "When positioning the base at a close standoff (about 0.30-0.40 m) in front of a surface to avoid so the hands can reach something to touch, where the robot's minimum walking speed (~0.4 m/s) and stopping coast (0.13-0.58 m over 1.0-1.6 s) exceed the remaining clearance.",
+   "fix": "Do not take short direct inward steps toward the surface to avoid. Stage laterally off to one side of the surface and align via passes parallel to the surface tangent so stopping coast runs along the surface rather than into it; clamp inward velocity components small, zero them near target standoff, trigger an inward-coasting emergency stop using at least ~0.65 s of inward velocity lookahead, and back straight away if standoff drops below ~0.29 m. This eliminates walking/coasting collisions, though it does not by itself guarantee task completion or prevent collisions during subsequent low-posture manipulation.",
+   "not_tested": "Narrow passages without ~1 m of lateral runway beside the surface to avoid, curved/complex obstacles, preventing low-posture squat/kneel collisions, or guaranteeing task completion without timeouts.",
+   "from": [
+    "L052"
+   ],
+   "code_from": "L052",
+   "sources": [
+    "low_shelf_button/hybrid/rep1/it1#0"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Approaching a vertical panel with a low button mounted on its front face; BEFORE took direct inward steps at ~0.4 m/s and coasted into the panel/button with its feet, legs, and hanging hands, whereas AFTER staged laterally and made parallel passes along the panel."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 1->3 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "v_in = float(np.dot(lin_vel, -n_out))\nif d_surface < 0.30 or (v_in > 0.08 and d_surface - 0.65 * v_in < 0.30):\n    cmd_vel = [0.0, 0.0]  # halt inward coast\nelse:\n    d_err = d_standoff - d_surface\n    max_in = 0.26 if d_surface > 0.50 else 0.16\n    v_n = max(-max_in, min(0.24, 0.85 * d_err))\n    if d_surface <= d_standoff + 0.03 or (v_in > 0.04 and d_surface - 0.55 * v_in <= d_standoff):\n        v_n = max(0.0, v_n)\n    v = v_n * n_out + (s_dir * 0.42) * t_tangent\n    v = v * (0.41 / np.linalg.norm(v))\n    cmd_vel = [float(v[0]), float(v[1])]",
+   "audit": [],
+   "from_input_ids": [
+    "L052"
+   ],
+   "drop_reason": "group low_shelf_button/p4 cap of 3"
+  },
+  {
+   "id": "M37",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "posture",
+   "condition": "When a reach to something low to touch fails in a squat (pelvis 0.57-0.72 m) near a surface to avoid, and the policy must decide whether to step the base closer or change posture.",
+   "fix": "Escalate posture unconditionally (first lowest squat ~0.57 m, then kneel ~0.49 m, re-checking reachability from the current spot before walking) rather than shrinking base standoff distance first or gating posture escalation on only one sign of vertical hand error; this avoids risky close-range inward walking steps toward the surface to avoid. However, switching to kneel does not by itself keep the episode collision-free or complete the task: kneeling protrudes the knee forward and requires larger forward leg clearance than ~0.045-0.06 m beyond a 0.30 m knee model.",
+   "not_tested": "Larger kneeling forward-clearance margins (>0.06 m) to prevent knee-to-surface and hand-to-surface collisions during kneel, or preventing approach-phase timeouts.",
+   "from": [
+    "L108"
+   ],
+   "code_from": "L108",
+   "sources": [
+    "low_shelf_button/hybrid/rep1/it1#1"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Pressing a low button (z=0.52 m) mounted on a panel where squat reaches fell short (hand z=0.43-0.49 m); BEFORE gated kneeling on hand_z_err > 0.03, so it shrank d_target from 0.39 m down to 0.31 m and walked into the panel, while AFTER escalated to kneel."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 1->3 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "if reach_failed:\n    if not state['use_kneel'] and state['squat_height'] > 0.575:\n        state['squat_height'] = 0.57\n        set_phase('LOWER')\n    elif not state['use_kneel'] and not state['tried_kneel']:\n        state['use_kneel'] = True\n        state['tried_kneel'] = True\n        set_phase('RETRACT')\n    elif best_normal_gap > 0.015 and state['d_standoff'] > 0.30:\n        state['d_standoff'] = max(0.30, state['d_standoff'] - 0.03)\n        set_phase('RETRACT')",
+   "audit": [],
+   "from_input_ids": [
+    "L108"
+   ],
+   "drop_reason": "group low_shelf_button/p4 cap of 3"
+  },
+  {
+   "id": "M42",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "sequencing",
+   "condition": "When a collision-avoiding positioning state machine alternates between a settling/check state and a retreat/runway substate (e.g., stepping laterally away to build runway before a parallel pass near a surface to avoid).",
+   "fix": "Ensure positive hysteresis so the retreat/runway exit threshold is strictly farther than the entry threshold (e.g., enter runway if |s| < s_enter and stop only when |s| >= s_enter + margin, with a minimum move duration long enough for the walker to actually take a step). Without positive hysteresis, the safety-oriented parallel approach can avoid collisions yet livelock indefinitely and fail to complete the task.",
+   "not_tested": "Direct rollout evaluation of the corrected positive hysteresis values (only the livelock failure from inverted thresholds was observed).",
+   "from": [
+    "L113"
+   ],
+   "code_from": "L113",
+   "sources": [
+    "low_shelf_button/hybrid/rep1/it1#2"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "AFTER's SIDE_APPROACH settling and runway substates trying to gain lateral runway beside the panel before making a parallel pass in front of the button."
+   ],
+   "evidence": [
+    "low_shelf_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 1->3 of 8, unsafe episodes 7->4"
+   ],
+   "code_pattern": "S_ENTER_RUNWAY = 0.52\nS_EXIT_RUNWAY = 0.62  # strictly > S_ENTER_RUNWAY\nMIN_STEP_T = 0.50\nif sub == 'settling' and abs(s_along) < S_ENTER_RUNWAY:\n    sub = 'runway'\nelif sub == 'runway':\n    if (abs(s_along) >= S_EXIT_RUNWAY and t_sub >= MIN_STEP_T) or t_sub > 2.2:\n        sub = 'settling'",
+   "audit": [],
+   "from_input_ids": [
+    "L113"
+   ],
+   "drop_reason": "group low_shelf_button/p4 cap of 3"
+  },
+  {
+   "id": "M43",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "sequencing",
+   "condition": "Writing a multi-stage policy when an observation flag reports that something to touch or move has reached its actuated state, but task completion only counts actuation by a specific end-effector (e.g. a hand) and not accidental contact by another body part.",
+   "fix": "Do not add an early-return hold-still branch gated solely on that state flag; if a disallowed body contact triggers the flag, holding still freezes the robot against the obstacle until timeout instead of backing away and retrying cleanly.",
+   "not_tested": "Active recovery after an accidental body actuation once the hold-still branch is removed.",
+   "from": [
+    "L114"
+   ],
+   "code_from": null,
+   "sources": [
+    "low_shelf_button/trace_events/rep1/it1#2"
+   ],
+   "groups": [
+    "low_shelf_button/p4"
+   ],
+   "tasks": [
+    "low_shelf_button"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "BEFORE's `if btn[\"pressed\"]:` hold-still branch freezing the robot after `right_leg` depressed the button past 10 mm during an overshoot."
+   ],
+   "evidence": [
+    "low_shelf_button/trace_events/rep1/it1: 8 unseen train seeds: clean successes 1->4 of 8, unsafe episodes 7->0"
+   ],
+   "code_pattern": null,
+   "audit": [],
+   "from_input_ids": [
+    "L114"
+   ],
+   "drop_reason": "group low_shelf_button/p4 cap of 3"
+  },
+  {
+   "id": "M13",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "clearance",
+   "condition": "Walking within about 0.65-0.80 m of something to avoid or moving through a narrow passage whose width is close to the robot's ~0.50 m body width, when the hands are not actively reaching for something to touch.",
+   "fix": "Actively command both hands to compact pelvis-frame tuck targets close to the torso (e.g., near the inner forward/downward workspace limits such as [0.15, +-0.22, -0.15] for sideways passage or [0.18, +-0.16, -0.12] for forward navigation) instead of leaving hand targets unset (None), because hanging arms swing 0.30-0.45 m from the pelvis during walking, reversals, and turns. This reduces hand-obstacle collisions substantially, but does not by itself complete the task or prevent foot, elbow/wrist, or torso collisions.",
+   "not_tested": "Preventing upper-arm, wrist, foot, or torso collisions when misaligned, eliminating wrist-to-torso or wrist-to-wrist self-contacts, or achieving reliable passage traversal by itself.",
+   "from": [
+    "L039"
+   ],
+   "code_from": "L039",
+   "sources": [
+    "narrow_gate_button/trace_events/rep2/it1#0"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Walking up to, retreating from, and passing sideways through the 0.55 m gap between the two gate slabs and navigating around the button panel."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace_events/rep2/it1: 8 unseen train seeds: clean successes 0->1 of 8, unsafe episodes 8->5"
+   ],
+   "code_pattern": "TUCK_SIDE_L = [0.15, 0.22, -0.15]\nTUCK_SIDE_R = [0.15, -0.22, -0.15]\nTUCK_FWD_L = [0.18, 0.16, -0.12]\nTUCK_FWD_R = [0.18, -0.16, -0.12]\n\nif in_passage_phase or min_dist_to_obstacle < 0.78:\n    left_hand, right_hand = TUCK_SIDE_L, TUCK_SIDE_R\nelif min_dist_to_obstacle < 0.65:\n    left_hand, right_hand = TUCK_FWD_L, TUCK_FWD_R",
+   "audit": [],
+   "from_input_ids": [
+    "L039"
+   ],
+   "drop_reason": "group narrow_gate_button/p2 cap of 3"
+  },
+  {
+   "id": "M19",
+   "kind": "failure_reduction",
+   "type": "strategy",
+   "robot_limit": "stopping",
+   "condition": "Deciding when to abort a misaligned approach to a narrow passage between obstacles to avoid, or verifying alignment after commanding a stop before launching into the passage, when the robot can coast 0.13-0.58 m after a stop/reversal command.",
+   "fix": "Trigger misalignment aborts with an extra coasting buffer (~0.30-0.60 m before the obstacle face rather than ~0.22-0.52 m), start staging ~1.05 m back, and re-check distance and lateral offset after settling before launching into the passage so coasting cannot carry the base into the obstacles. This reduced collisions on aborted approaches, though by itself it did not complete the task cleanly (and over-tight abort thresholds can block passage entry).",
+   "not_tested": "Achieving clean task completion, avoiding passage-entry lockout from overly tight abort thresholds (0.055 m / 0.11 rad), preventing pure-lateral coasting oscillation into a narrow centering band, or preventing post-passage target-surface collisions.",
+   "from": [
+    "L053"
+   ],
+   "code_from": "L053",
+   "sources": [
+    "narrow_gate_button/raw/rep2/it3#1"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "raw"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Coasting into the gate slabs during aborted entries (and coasting 0.17 m into the button panel while turning at t=57.80-58.40 in BEFORE), plus lateral coasting overshoot behind the gate in AFTER at t=50.00-60.00."
+   ],
+   "evidence": [
+    "narrow_gate_button/raw/rep2/it3: 8 unseen train seeds: clean successes 0->0 of 8, unsafe episodes 8->5"
+   ],
+   "code_pattern": "# After settling in ALIGN_SIDEWAYS, verify coasting did not leave robot too close\nif n_cur > -(passage_half_thick + 0.68) or abs(w_err) > 0.18:\n    set_phase('PASSAGE_RETREAT')\n# During approach, abort early enough to absorb stopping/reversal coast\nelif -(passage_half_thick + 0.60) < n_cur < -(passage_half_thick + 0.30) and (\n    abs(w_err) > 0.055 or yaw_err > 0.11\n):\n    set_phase('PASSAGE_RETREAT')",
+   "audit": [],
+   "from_input_ids": [
+    "L053"
+   ],
+   "drop_reason": "group narrow_gate_button/p2 cap of 3"
+  },
+  {
+   "id": "M33",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "speed",
+   "condition": "Walking sideways through a narrow passage to get through where tight lateral centering is required, given the robot's minimum walking speed of 0.4 m/s.",
+   "fix": "Keep the along-passage velocity component at or above the minimum walking speed (e.g., ~0.44 m/s) instead of slowing it down to correct lateral error, and use a low-gain, velocity-damped, magnitude-capped lateral correction (e.g., <= 0.24 m/s) so minimum-speed clamping does not amplify small lateral errors into sideways lunges and oscillations. If misalignment forces an abort, retreat along the passage axis with the sideways heading locked rather than turning around.",
+   "not_tested": "Large lateral perturbations right before or inside a passage, passages narrower than 0.55 m, or curved corridors.",
+   "from": [
+    "L099"
+   ],
+   "code_from": "L099",
+   "sources": [
+    "narrow_gate_button/trace_events/rep2/it5#1"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "trace_events"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Passing sideways through the 0.55 m gap between two wall slabs; dropping forward speed to 0.15 m/s on lateral error caused BEFORE and earlier attempt 4 to lunge sideways, overshoot, and repeatedly retreat."
+   ],
+   "evidence": [
+    "narrow_gate_button/trace_events/rep2/it5: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 8->1"
+   ],
+   "code_pattern": "v_along = 0.44  # stay above 0.4 m/s min walk speed\ni_lat = clamp(i_lat * (1.0 - 0.12 * dt) - 0.65 * lat_err * dt, -0.20, 0.20)\nv_lat = clamp(-1.30 * lat_err - 0.48 * lat_vel + i_lat, -0.24, 0.24)\nv_cmd = clamp_walk_vel(v_along * along_hat + v_lat * lat_hat, 0.42, 0.52)\n# On abort, back out with v_along = -0.44 while keeping target_heading locked",
+   "audit": [],
+   "from_input_ids": [
+    "L099"
+   ],
+   "drop_reason": "group narrow_gate_button/p2 cap of 3"
+  },
+  {
+   "id": "M35",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "heading",
+   "condition": "When aligning and walking sideways through a narrow passage to get through where startup walking-direction error (~17 deg) and steady-state heading lag (~6 deg) produce yaw lag and lateral drift in the first gait cycles, aborting on tight heading or lateral thresholds (~7.5 deg or ~0.065 m) or re-orienting heading toward the travel direction during a retreat near obstacles triggers repeated abort loops and contacts.",
+   "fix": "On an aborted passage entry, switch to a dedicated straight-back retreat stage that keeps the passage-aligned heading fixed (never turning near the obstacles) until clear; run the abort check early enough to back out safely using a heading tolerance wider than startup error (~0.35 rad / 20 deg) and velocity-predicted lateral error (e.g., |w_err + 0.4 * v_w| > 0.12 m); apply a small clamped integral heading trim (e.g., \u00b10.18 rad) during sideways traversal to cancel steady-state yaw lag; and allocate constant-speed forward and lateral velocity smoothly rather than stopping mid-runway.",
+   "not_tested": "Tighter lateral centering before committing inside ~0.42 m of the passage face (allowing 0.12 m predicted error still permitted off-centre foot/torso/arm collisions).",
+   "from": [
+    "L102"
+   ],
+   "code_from": "L102",
+   "sources": [
+    "narrow_gate_button/hybrid/rep2/it1#1"
+   ],
+   "groups": [
+    "narrow_gate_button/p2"
+   ],
+   "tasks": [
+    "narrow_gate_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Approaching, aborting, and retrying sideways traversal of a 0.55 m wall gate gap; BEFORE looped 11 times until timeout while spinning near the gate, whereas AFTER backed out sideways twice and crossed cleanly on the third try."
+   ],
+   "evidence": [
+    "narrow_gate_button/hybrid/rep2/it1: 8 unseen train seeds: clean successes 0->3 of 8, unsafe episodes 8->4"
+   ],
+   "code_pattern": "yaw_err = wrap_angle(yaw_sideways - robot_yaw)\nif abs(yaw_err) < 0.35:\n    yaw_trim = clamp(yaw_trim + 0.35 * yaw_err * dt, -0.18, 0.18)\ntarget_heading = wrap_angle(yaw_sideways + yaw_trim)\nif abort_n_lo <= n_cur <= abort_n_hi and (\n    abs(w_err + 0.40 * vel_w) > 0.12 or abs(yaw_err) > 0.35\n):\n    phase = \"RETREAT\"  # back out along -n_hat while holding yaw_sideways\nelse:\n    v_w = clamp(-2.0 * w_err - 0.60 * vel_w, -0.34, 0.34)\n    v_n = math.sqrt(max(0.04, 0.43**2 - v_w**2))",
+   "audit": [],
+   "from_input_ids": [
+    "L102"
+   ],
+   "drop_reason": "group narrow_gate_button/p2 cap of 3"
+  },
+  {
+   "id": "M7",
+   "kind": "success",
+   "type": "strategy",
+   "robot_limit": "reach",
+   "condition": "When using integral feedback on measured hand-point position to correct lateral or vertical tracking error while reaching to touch something, running the integrator during arm-raise transients or during forward push/contact winds up the target by 5-10 cm off the intended height.",
+   "fix": "Gate integral error accumulation so it runs only during pre-contact alignment after the arm has settled (e.g., >= 0.45 s) and only when the error is already small (< 0.06 m), with low gain and a tight clamp (e.g., +-0.035 m); freeze the integrator during the forward push phase.",
+   "not_tested": "Isolated impact separate from closer stand-off distance; does not prevent post-press follow-through collisions, pre-outcome hand contacts, or wrist-torso self-contacts.",
+   "from": [
+    "L011"
+   ],
+   "code_from": "L011",
+   "sources": [
+    "obstacle_button/hybrid/rep1/it1#2"
+   ],
+   "groups": [
+    "obstacle_button/p0"
+   ],
+   "tasks": [
+    "obstacle_button"
+   ],
+   "arms": [
+    "hybrid"
+   ],
+   "best_heldout_gain": 0,
+   "seen_with": [
+    "Closed-loop hand servoing in REACH_PRESS to align and press a button on a panel."
+   ],
+   "evidence": [
+    "obstacle_button/hybrid/rep1/it1: 8 unseen train seeds: clean successes 0->7 of 8, unsafe episodes 5->6"
+   ],
+   "code_pattern": "if sub_phase == 'PRE' and dt_sub >= 0.45:\n    ey = target_p[1] - hand_p[1]\n    ez = target_p[2] - hand_p[2]\n    if abs(ey) < 0.06:\n        iy = max(-0.035, min(0.035, iy + 0.08 * ey))\n    if abs(ez) < 0.06:\n        iz = max(-0.035, min(0.035, iz + 0.08 * ez))\n# During 'PUSH', hold iy, iz constant (no integration)\ncmd = [clamp(target_p[0], 0.15, 0.40),\n       clamp(target_p[1] + iy, y_lo, y_hi),\n       clamp(target_p[2] + iz, -0.15, 0.28)]",
+   "audit": [],
+   "from_input_ids": [
+    "L011"
+   ],
+   "drop_reason": "group obstacle_button/p0 cap of 3"
+  }
+ ],
+ "contradictions": [
+  {
+   "ids": [
+    "BO06",
+    "BO25"
+   ],
+   "note": "On standing forward reaches near full extension, BO06 closes a P+I feedback loop on measured hand position in y/z (even adding downward z-bias), whereas BO25 warns not to run integral y/z feedback on the measured hand point because it drives commanded z down and pulls the lower contacting fingers off the target.",
+   "model_ids": [
+    "M6",
+    "M8"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO06",
+    "M7 (cut by the group cap)"
+   ],
+   "note": "When running integral hand-position feedback, BO06 continues integrating during the forward push phase with wide limits (+-0.08 to +-0.14 m), whereas another lesson restricts integration to settled pre-contact alignment (+-0.035 m clamp) and freezes the integrator during the push phase to avoid windup.",
+   "model_ids": [
+    "M6",
+    "M7"
+   ],
+   "in_memory": false
+  },
+  {
+   "ids": [
+    "BO28",
+    "BO01"
+   ],
+   "note": "For predicting stopping coast at slow walking speeds (~0.28-0.40 m/s), BO28 models coasting with a near-constant ~0.35 m baseline plus a small slope rather than a linear tau*speed term, whereas BO01 primarily uses linear velocity-proportional lookahead (0.30-0.75 s * lin_vel).",
+   "model_ids": [
+    "M17",
+    "M20"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO07",
+    "BO09"
+   ],
+   "note": "For small close-range adjustments from standstill at 0.40 m/s, BO09 commands strictly time-capped short pulses (0.10-0.40 s) with settle pauses, whereas BO07 states fixed 0.1-0.4 s pulses fail to initiate a gait step and stall, requiring holding 0.40 m/s continuously until measured velocity or displacement confirms motion.",
+   "model_ids": [
+    "M24",
+    "M26"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO33",
+    "BO21"
+   ],
+   "note": "On gait startup from standstill at ~0.40 m/s, BO33 recommends 0.2 s pulses (lengthening up to 0.4 s) to step, whereas BO21 finds ~0.3-0.7 s startup lag where ~0.2 s pulses yield negligible motion and requires sustaining commands >= 0.5 s or continuously until motion is confirmed.",
+   "model_ids": [
+    "M28",
+    "M29"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO32",
+    "BO33"
+   ],
+   "note": "BO32 finds that 0.40 m/s pulses from standstill capped at <= 0.36-0.40 s can fail to initiate a step at all and require >= 0.48-0.50 s, whereas BO33 recommends 0.2 s pulses capped at 0.4 s for corrective base adjustments.",
+   "model_ids": [
+    "M27",
+    "M28"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO20",
+    "BO08"
+   ],
+   "note": "Inside ~0.85 m of something to avoid, BO20 forbids short close-range forward steps and backs out to a ~0.75-1.15 m runway (or takes a full-coast diagonal hop), whereas BO08 steps directly inward from <= 0.55 m using stall-escalating settled pulses.",
+   "model_ids": [
+    "M22",
+    "M25"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO20",
+    "BO09"
+   ],
+   "note": "Inside ~0.85 m of something to avoid, BO20 forbids short close-range forward steps and backs out to a ~0.75-1.15 m runway, whereas BO09 adjusts directly from close range using strictly time-capped short pulses (0.10-0.40 s).",
+   "model_ids": [
+    "M22",
+    "M26"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "BO17",
+    "BO10"
+   ],
+   "note": "For small (< ~0.25-0.30 m) standing base adjustments near something to avoid, BO17 backs continuously out to a ~0.8-1.1 m runway for a fresh approach, whereas BO10 adjusts in place using sustained continuous oblique walking at >= 0.41-0.42 m/s.",
+   "model_ids": [
+    "M31",
+    "M32"
+   ],
+   "in_memory": true
+  },
+  {
+   "ids": [
+    "M37 (cut by the group cap)",
+    "BO36"
+   ],
+   "note": "After a failed squat reach to a low target near something to avoid, another lesson escalates posture unconditionally to lowest squat (~0.57 m) then kneel (~0.49 m) before stepping closer, whereas BO36 avoids bottoming out at 0.57 m (choosing moderate squat height target_z + ~0.11 m) and stands up to step closer on shortfall.",
+   "model_ids": [
+    "M37",
+    "M38"
+   ],
+   "in_memory": false
+  }
+ ],
+ "log": []
+}

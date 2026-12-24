@@ -1,0 +1,14 @@
+{
+ "sha256": {
+  "experiments/as3_memory/memory_box_push.json": "a4ef1d6be253a997d92bc577730816dcf8b60a698ce29cea25f5ea9d0f1e9296",
+  "experiments/as3_memory/memory_low_shelf_button.json": "f9a7e107a1f6f74f94ab66a74a1354ea56af63c1d77f8f213854c14de743b902",
+  "experiments/as3_memory/memory_narrow_gate_button.json": "5d619a994ba09267ca2272ddbd36aa6d9c6fc8fe01747b843a9547b3bd8e1f29",
+  "experiments/as3_memory/memory_obstacle_button.json": "25c3539d22608ca16c5aa084a6d1c02557bfa2824f927d1a584af226cbea68e9",
+  "experiments/as3_memory/memory_push_then_press.json": "e0b7d4d6f17943a11a3adfce0b7e441f625d7bc5269475e348c3f05b960ae5c7",
+  "experiments/as3_memory/memory_box_push.md": "d8ad5869213a4ac9d5f9201e4e6aea1ab3afd67acea6c585697c5a1d660efdbc",
+  "experiments/as3_memory/memory_low_shelf_button.md": "c399df01e5992a8519da083acd9f4bb2769a8b22afd6f233bf166251f586af32",
+  "experiments/as3_memory/memory_narrow_gate_button.md": "ea5131c44b8170820115824cd8caaf56b449715be614cf07f9823a5170b7a4a0",
+  "experiments/as3_memory/memory_obstacle_button.md": "834bf3dec29541b04a4b52365f48fdcb2f752cfc32f498dc37dfc14b57283933",
+  "experiments/as3_memory/memory_push_then_press.md": "2cbfe84a434e8588dad4888ad03e08211ecd3fe8dbf68185b27f5679049d9e28"
+ }
+}

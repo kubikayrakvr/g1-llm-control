@@ -1,0 +1,5494 @@
+{
+ "selected": [
+  {
+   "id": "box_push/events/rep0/it5",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 20,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "timeout": 7,
+      "clean success": 3
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 2,
+      "goal_not_held": 3,
+      "timeout": 7,
+      "goal_not_reached": 4
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.089,
+      "box_goal_dist_final_m": 0.149
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 10,
+     "success": 10,
+     "outcomes": {
+      "clean success": 10
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {},
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.041,
+      "box_goal_dist_final_m": 0.074
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/events/rep1/it2",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 20,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "timeout": 7,
+      "clean success": 3
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 7,
+      "timeout": 7
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.181,
+      "box_goal_dist_final_m": 0.181
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 10,
+     "success": 10,
+     "outcomes": {
+      "clean success": 10
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {},
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.059,
+      "box_goal_dist_final_m": 0.061
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/hybrid/rep0/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "clean success": 3,
+      "timeout": 7
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 6,
+      "timeout": 7,
+      "goal_not_held": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.113,
+      "box_goal_dist_final_m": 0.122
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 10,
+     "outcomes": {
+      "clean success": 9,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 2,
+      "unwanted_contact": 2
+     },
+     "contacts": {
+      "right_leg>floor collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 2
+     },
+     "progress": {
+      "box_goal_dist_min_m": 0.048,
+      "box_goal_dist_final_m": 0.082
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/hybrid/rep1/it5",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 20,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "timeout": 7,
+      "clean success": 3
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 7,
+      "timeout": 7
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.164,
+      "box_goal_dist_final_m": 0.164
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 9,
+     "outcomes": {
+      "clean success": 9,
+      "timeout": 1
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_held": 1,
+      "timeout": 1,
+      "box_tipped": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.043,
+      "box_goal_dist_final_m": 0.062
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/raw/rep1/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 4,
+     "outcomes": {
+      "clean success": 4,
+      "timeout": 6
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 6,
+      "timeout": 6
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.175,
+      "box_goal_dist_final_m": 0.175
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 9,
+     "outcomes": {
+      "clean success": 9,
+      "timeout": 1
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.063,
+      "box_goal_dist_final_m": 0.066
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/trace/rep0/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 14,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "timeout": 7,
+      "clean success": 3
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 6,
+      "timeout": 7,
+      "box_tipped": 1,
+      "goal_not_held": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.125,
+      "box_goal_dist_final_m": 0.134
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 9,
+     "outcomes": {
+      "clean success": 9,
+      "timeout": 1
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.055,
+      "box_goal_dist_final_m": 0.08
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/trace/rep1/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 12,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 2,
+     "success": 2,
+     "outcomes": {
+      "clean success": 2,
+      "timeout": 8
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 8,
+      "timeout": 8
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.236,
+      "box_goal_dist_final_m": 0.236
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.087,
+      "box_goal_dist_final_m": 0.087
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/trace_events/rep0/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "train_gain": 3,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 14,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 5,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 5
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_held": 4,
+      "timeout": 5,
+      "box_tipped": 2,
+      "goal_not_reached": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.043,
+      "box_goal_dist_final_m": 0.104
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.061,
+      "box_goal_dist_final_m": 0.061
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/trace_events/rep1/it1",
+   "track": "A",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "train_gain": 4,
+   "heldout": {
+    "n": 20,
+    "before": 8,
+    "after": 14,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 5,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 5
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 5,
+      "timeout": 5
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.132,
+      "box_goal_dist_final_m": 0.132
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 9,
+     "outcomes": {
+      "clean success": 9,
+      "timeout": 1
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.065,
+      "box_goal_dist_final_m": 0.073
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep0/it1",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "train_gain": 10,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 4,
+      "timeout (not clean)": 6
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 7,
+      "timeout": 10,
+      "unwanted_contact": 312,
+      "button_pressed_by_body": 9
+     },
+     "contacts": {
+      "left_hand>station collision": 75,
+      "left_hand>station brush": 156,
+      "left_leg>button brush": 44,
+      "left_leg>button collision": 35,
+      "left_leg>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/slow(0.1-0.4)": 8,
+      "idle/still(<0.1)": 257,
+      "idle/medium(0.4-0.8)": 10,
+      "slow/still(<0.1)": 37
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.052
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 10,
+     "success": 10,
+     "outcomes": {
+      "clean success": 10
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 1
+     },
+     "contacts": {
+      "left_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.029
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep1/it4",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "train_gain": 8,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 6,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 10
+     },
+     "unsafe_episodes": 10,
+     "collision_episodes": 10,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 160,
+      "button_pressed_by_body": 25,
+      "timeout": 10
+     },
+     "contacts": {
+      "right_foot>station collision": 16,
+      "right_leg>station collision": 26,
+      "right_leg>button collision": 13,
+      "right_hand>station brush": 14,
+      "left_hand>station collision": 13,
+      "left_leg>station collision": 6,
+      "left_hand>station brush": 11,
+      "right_leg>button brush": 3,
+      "right_hand>station collision": 21,
+      "right_leg>station brush": 33,
+      "left_leg>button collision": 3,
+      "left_leg>button brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/slow(0.1-0.4)": 30,
+      "idle/medium(0.4-0.8)": 57,
+      "idle/still(<0.1)": 54,
+      "slow/still(<0.1)": 4,
+      "slow/slow(0.1-0.4)": 10,
+      "slow/medium(0.4-0.8)": 5
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.061
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 10,
+     "outcomes": {
+      "clean success": 8,
+      "success (not clean)": 2
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 8
+     },
+     "contacts": {
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "left_hand>station collision": 2,
+      "left_leg>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "kneel/still(<0.1)": 4,
+      "squat/still(<0.1)": 1,
+      "kneel/slow(0.1-0.4)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.023
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace/rep0/it3",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "train_gain": 8,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 11,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 9,
+      "timeout": 1
+     },
+     "unsafe_episodes": 9,
+     "collision_episodes": 9,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 307,
+      "button_pressed_by_body": 19,
+      "timeout": 10,
+      "target_not_reached": 3
+     },
+     "contacts": {
+      "left_leg>button collision": 40,
+      "left_hand>station collision": 115,
+      "left_leg>station collision": 10,
+      "left_leg>station brush": 9,
+      "left_hand>station brush": 105,
+      "left_leg>button brush": 27,
+      "right_foot>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 23,
+      "idle/still(<0.1)": 238,
+      "slow/still(<0.1)": 38,
+      "idle/slow(0.1-0.4)": 8
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.06
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 9,
+     "outcomes": {
+      "clean success": 8,
+      "timeout (not clean)": 1,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 17,
+      "button_pressed_by_body": 1,
+      "timeout": 1
+     },
+     "contacts": {
+      "left_hand>station brush": 7,
+      "left_leg>button collision": 1,
+      "left_leg>station collision": 1,
+      "right_leg>station collision": 3,
+      "right_hand>station brush": 1,
+      "left_hand>station collision": 4
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 13,
+      "idle/slow(0.1-0.4)": 1,
+      "idle/medium(0.4-0.8)": 2,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.013
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace/rep2/it5",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 13,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 4,
+     "outcomes": {
+      "timeout": 2,
+      "timeout (not clean)": 4,
+      "success (not clean)": 4
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 3,
+      "timeout": 6,
+      "unwanted_contact": 43,
+      "button_pressed_by_body": 6
+     },
+     "contacts": {
+      "right_leg>button collision": 6,
+      "right_hand>station collision": 9,
+      "right_leg>station collision": 5,
+      "left_hand>station brush": 2,
+      "right_leg>station brush": 10,
+      "left_hand>station collision": 6,
+      "right_hand>station brush": 4,
+      "right_leg>button brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 13,
+      "idle/slow(0.1-0.4)": 13,
+      "idle/still(<0.1)": 14,
+      "squat/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.046
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 7,
+     "outcomes": {
+      "clean success": 7,
+      "timeout": 2,
+      "timeout (not clean)": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 9,
+      "button_contact_no_press": 2,
+      "timeout": 3,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>station collision": 1,
+      "right_hand>station brush": 1,
+      "left_hand>station brush": 4,
+      "right_hand>station collision": 1,
+      "right_leg>button collision": 1,
+      "right_leg>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 5,
+      "idle/slow(0.1-0.4)": 2,
+      "idle/medium(0.4-0.8)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.012
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep0/it2",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "train_gain": 10,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 3,
+      "timeout (not clean)": 7
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 5,
+      "timeout": 10,
+      "unwanted_contact": 210,
+      "button_pressed_by_body": 9
+     },
+     "contacts": {
+      "left_hand>station collision": 96,
+      "left_leg>button brush": 3,
+      "left_leg>button collision": 9,
+      "left_hand>station brush": 96,
+      "left_leg>station collision": 4,
+      "left_leg>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 14,
+      "slow/still(<0.1)": 30,
+      "idle/still(<0.1)": 165,
+      "idle/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.05
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 10,
+     "success": 10,
+     "outcomes": {
+      "clean success": 10
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 3
+     },
+     "contacts": {
+      "left_hand>station brush": 3
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.009
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep1/it4",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 10
+     },
+     "unsafe_episodes": 10,
+     "collision_episodes": 10,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 171,
+      "button_pressed_by_body": 17,
+      "timeout": 10,
+      "target_not_reached": 1
+     },
+     "contacts": {
+      "right_leg>button collision": 15,
+      "right_leg>station collision": 29,
+      "left_hand>station collision": 26,
+      "right_leg>station brush": 41,
+      "left_hand>station brush": 7,
+      "left_leg>button collision": 2,
+      "right_hand>station collision": 19,
+      "left_leg>station collision": 2,
+      "right_foot>station collision": 18,
+      "left_foot>station collision": 1,
+      "right_hand>station brush": 10,
+      "left_leg>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/slow(0.1-0.4)": 22,
+      "idle/medium(0.4-0.8)": 66,
+      "idle/still(<0.1)": 60,
+      "slow/still(<0.1)": 4,
+      "slow/slow(0.1-0.4)": 7,
+      "slow/medium(0.4-0.8)": 12
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.061
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 8,
+     "outcomes": {
+      "clean success": 7,
+      "timeout": 2,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "button_contact_no_press": 1,
+      "timeout": 2,
+      "unwanted_contact": 1,
+      "target_not_reached": 1
+     },
+     "contacts": {
+      "right_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.01
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep2/it5",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "train_gain": 9,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 20,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 1,
+     "outcomes": {
+      "timeout": 3,
+      "timeout (not clean)": 6,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 5,
+      "timeout": 9,
+      "unwanted_contact": 93,
+      "button_pressed_by_body": 6
+     },
+     "contacts": {
+      "right_leg>button collision": 6,
+      "right_leg>station collision": 10,
+      "right_hand>station collision": 9,
+      "left_hand>station collision": 6,
+      "right_leg>station brush": 36,
+      "left_hand>station brush": 24,
+      "right_hand>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 10,
+      "idle/still(<0.1)": 64,
+      "idle/slow(0.1-0.4)": 13,
+      "squat/still(<0.1)": 3,
+      "slow/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.08
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 10,
+     "outcomes": {
+      "clean success": 9,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 9
+     },
+     "contacts": {
+      "right_hand>station collision": 7,
+      "right_hand>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 8,
+      "idle/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.011
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/trace_events/rep1/it4",
+   "track": "A",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p1",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 5,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 2,
+     "outcomes": {
+      "timeout (not clean)": 5,
+      "timeout": 3,
+      "success (not clean)": 2
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 32,
+      "button_pressed_by_body": 3,
+      "timeout": 8,
+      "gate_not_reached": 4,
+      "target_not_reached": 5,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_hand>gate collision": 12,
+      "left_hand>station collision": 5,
+      "left_arm>button brush": 1,
+      "left_hand>station brush": 2,
+      "left_hand>gate collision": 4,
+      "left_arm>station collision": 2,
+      "right_arm>gate collision": 2,
+      "right_leg>gate collision": 1,
+      "right_hand>station brush": 1,
+      "right_hand>station collision": 1,
+      "left_arm>button collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 22,
+      "slow/slow(0.1-0.4)": 4,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "idle/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 9.4,
+      "hand_to_button_min_m": 0.043
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 9,
+     "outcomes": {
+      "clean success": 5,
+      "success (not clean)": 4,
+      "timeout": 1
+     },
+     "unsafe_episodes": 9,
+     "collision_episodes": 9,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 25,
+      "button_pressed_by_body": 1,
+      "gate_not_reached": 1,
+      "target_not_reached": 1,
+      "timeout": 1
+     },
+     "contacts": {
+      "left_hand>station collision": 5,
+      "right_foot>gate collision": 6,
+      "left_arm>button collision": 1,
+      "left_arm>station collision": 1,
+      "left_hand>station brush": 2,
+      "right_hand>station brush": 1,
+      "left_arm>station brush": 1,
+      "right_hand>station collision": 3,
+      "right_foot>station collision": 4,
+      "left_foot>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 9,
+      "slow/slow(0.1-0.4)": 7,
+      "idle/slow(0.1-0.4)": 4,
+      "idle/medium(0.4-0.8)": 2,
+      "slow/medium(0.4-0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.034
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/events/rep1/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "train_gain": 8,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 15,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 4,
+     "outcomes": {
+      "timeout (not clean)": 4,
+      "clean success": 1,
+      "timeout": 2,
+      "success (not clean)": 3
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 27,
+      "target_not_reached": 6,
+      "timeout": 6
+     },
+     "contacts": {
+      "right_hand>station collision": 7,
+      "left_hand>station collision": 10,
+      "left_hand>station brush": 2,
+      "right_hand>station brush": 3,
+      "right_foot>station collision": 4,
+      "right_leg>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 4,
+      "slow/medium(0.4-0.8)": 13,
+      "slow/slow(0.1-0.4)": 4,
+      "idle/slow(0.1-0.4)": 1,
+      "idle/still(<0.1)": 2,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.012
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 10,
+     "outcomes": {
+      "clean success": 9,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 9
+     },
+     "contacts": {
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 3,
+      "right_hand>station brush": 2,
+      "left_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 9
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.01
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/hybrid/rep0/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p1",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 4,
+    "after": 17,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 4,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "timeout": 3,
+      "clean success": 3,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 7,
+      "target_not_reached": 6,
+      "timeout": 6
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 1,
+      "left_hand>station collision": 3
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 5,
+      "idle/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.274
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 9,
+     "outcomes": {
+      "clean success": 8,
+      "success (not clean)": 1,
+      "timeout": 1
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 8,
+      "button_contact_no_press": 1,
+      "timeout": 1
+     },
+     "contacts": {
+      "left_hand>station collision": 2,
+      "right_hand>station brush": 4,
+      "left_hand>station brush": 1,
+      "left_foot>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 7,
+      "slow/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.013
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/hybrid/rep1/it4",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "train_gain": 4,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 15,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 1,
+     "outcomes": {
+      "timeout (not clean)": 4,
+      "timeout": 5,
+      "clean success": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 8,
+      "target_not_reached": 6,
+      "timeout": 9,
+      "button_contact_no_press": 3
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "left_hand>station brush": 3,
+      "left_hand>station collision": 3
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.013
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 5,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 5
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 3,
+      "button_contact_no_press": 2,
+      "timeout": 5,
+      "target_not_reached": 3
+     },
+     "contacts": {
+      "left_hand>station brush": 1,
+      "right_hand>station brush": 1,
+      "right_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.02
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/raw/rep0/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p1",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 4,
+    "after": 12,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 3,
+     "outcomes": {
+      "timeout": 6,
+      "timeout (not clean)": 1,
+      "success (not clean)": 2,
+      "clean success": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 7,
+      "timeout": 7,
+      "unwanted_contact": 8
+     },
+     "contacts": {
+      "right_hand>station collision": 4,
+      "left_hand>station collision": 3,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 4
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.256
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 10,
+     "outcomes": {
+      "clean success": 8,
+      "success (not clean)": 2
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 15
+     },
+     "contacts": {
+      "right_hand>station collision": 3,
+      "left_hand>station collision": 4,
+      "right_leg>station collision": 2,
+      "right_foot>station collision": 3,
+      "left_foot>station collision": 1,
+      "left_hand>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 7,
+      "slow/medium(0.4-0.8)": 4,
+      "slow/slow(0.1-0.4)": 2,
+      "slow/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.024
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/raw/rep1/it5",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 9,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 1,
+     "outcomes": {
+      "timeout (not clean)": 5,
+      "success (not clean)": 1,
+      "timeout": 4
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 30,
+      "button_contact_no_press": 2,
+      "timeout": 9,
+      "target_not_reached": 7
+     },
+     "contacts": {
+      "right_foot>station collision": 1,
+      "right_hand>station collision": 2,
+      "left_hand>station collision": 9,
+      "left_foot>station collision": 2,
+      "left_leg>station collision": 1,
+      "right_hand>station brush": 3,
+      "left_hand>station brush": 12
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 1,
+      "slow/medium(0.4-0.8)": 10,
+      "slow/slow(0.1-0.4)": 4,
+      "idle/still(<0.1)": 15
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.018
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 10,
+     "outcomes": {
+      "clean success": 5,
+      "success (not clean)": 5
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 33,
+      "button_pressed_by_body": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 3,
+      "left_hand>station brush": 7,
+      "left_hand>station collision": 8,
+      "right_hand>station collision": 8,
+      "right_arm>button collision": 1,
+      "right_arm>station collision": 1,
+      "right_leg>station collision": 1,
+      "left_arm>button brush": 2,
+      "left_arm>button collision": 1,
+      "left_arm>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 9,
+      "slow/medium(0.4-0.8)": 14,
+      "idle/medium(0.4-0.8)": 7,
+      "slow/slow(0.1-0.4)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.015
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace/rep0/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p1",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 4,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 4,
+     "outcomes": {
+      "timeout (not clean)": 5,
+      "timeout": 1,
+      "clean success": 4
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 10,
+      "target_not_reached": 6,
+      "timeout": 6
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "right_foot>station collision": 4,
+      "right_leg>station collision": 2,
+      "left_hand>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "slow/fast(>=0.8)": 1,
+      "slow/slow(0.1-0.4)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.235
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 10,
+     "outcomes": {
+      "clean success": 9,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 6
+     },
+     "contacts": {
+      "right_hand>station collision": 4,
+      "left_hand>station brush": 1,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/slow(0.1-0.4)": 1,
+      "idle/medium(0.4-0.8)": 1,
+      "idle/still(<0.1)": 3,
+      "slow/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.011
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace/rep1/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 16,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 2,
+     "success": 3,
+     "outcomes": {
+      "timeout": 3,
+      "timeout (not clean)": 4,
+      "clean success": 2,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 6,
+      "timeout": 7,
+      "unwanted_contact": 21,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "left_hand>station brush": 5,
+      "left_hand>station collision": 6,
+      "right_hand>station collision": 4,
+      "right_foot>station collision": 2,
+      "torso>button brush": 1,
+      "left_foot>station collision": 1,
+      "left_leg>station collision": 1,
+      "left_foot>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 7,
+      "slow/medium(0.4-0.8)": 12,
+      "idle/medium(0.4-0.8)": 1,
+      "idle/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 1.4,
+      "hand_to_button_min_m": 0.019
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 2,
+      "timeout": 2,
+      "unwanted_contact": 7
+     },
+     "contacts": {
+      "left_hand>station collision": 4,
+      "right_hand>station collision": 2,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 7
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.031
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace/rep2/it2",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p2",
+   "train_gain": 4,
+   "heldout": {
+    "n": 20,
+    "before": 7,
+    "after": 13,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 5,
+     "outcomes": {
+      "clean success": 4,
+      "timeout": 5,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 4,
+      "timeout": 5,
+      "unwanted_contact": 2,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "left_hand>station collision": 1,
+      "left_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 1,
+      "idle/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.022
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 4,
+      "button_contact_no_press": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 1,
+      "left_hand>station brush": 2,
+      "right_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 4
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.007
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace_events/rep0/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p1",
+   "train_gain": 10,
+   "heldout": {
+    "n": 20,
+    "before": 4,
+    "after": 19,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "timeout": 7
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 4,
+      "target_not_reached": 10,
+      "timeout": 10
+     },
+     "contacts": {
+      "left_foot>station collision": 2,
+      "left_leg>station collision": 1,
+      "right_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 2,
+      "slow/slow(0.1-0.4)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.314
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 10,
+     "success": 10,
+     "outcomes": {
+      "clean success": 10
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 2
+     },
+     "contacts": {
+      "left_hand>station collision": 1,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.012
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace_events/rep1/it3",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 1,
+    "after": 17,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 4,
+     "outcomes": {
+      "timeout": 4,
+      "timeout (not clean)": 2,
+      "clean success": 3,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "button_contact_no_press": 2,
+      "timeout": 6,
+      "unwanted_contact": 16,
+      "target_not_reached": 4
+     },
+     "contacts": {
+      "left_hand>station brush": 6,
+      "right_hand>station collision": 3,
+      "left_hand>station collision": 3,
+      "left_leg>station collision": 1,
+      "right_foot>station collision": 1,
+      "torso>button brush": 1,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "slow/slow(0.1-0.4)": 6,
+      "slow/still(<0.1)": 1,
+      "idle/slow(0.1-0.4)": 1,
+      "idle/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 9.4,
+      "hand_to_button_min_m": 0.012
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 8,
+      "button_contact_no_press": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 1,
+      "left_hand>station brush": 4,
+      "left_hand>station collision": 1,
+      "right_hand>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 8
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.031
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/trace_events/rep2/it1",
+   "track": "A",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p2",
+   "train_gain": 6,
+   "heldout": {
+    "n": 20,
+    "before": 7,
+    "after": 16,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 3,
+     "outcomes": {
+      "timeout": 7,
+      "clean success": 3
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "button_contact_no_press": 2,
+      "timeout": 7,
+      "unwanted_contact": 1,
+      "target_not_reached": 5
+     },
+     "contacts": {
+      "left_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/fast(>=0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 5.5,
+      "hand_to_button_min_m": 0.015
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 9,
+     "success": 10,
+     "outcomes": {
+      "clean success": 9,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 10
+     },
+     "contacts": {
+      "left_hand>station collision": 4,
+      "right_hand>station collision": 2,
+      "right_hand>station brush": 4
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 6,
+      "slow/medium(0.4-0.8)": 2,
+      "slow/slow(0.1-0.4)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.066
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/hybrid/rep0/it2",
+   "track": "A",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "train_gain": 7,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 10,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 5,
+      "timeout": 5
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 14,
+      "button_pressed_by_body": 1,
+      "timeout": 10,
+      "target_not_reached": 9
+     },
+     "contacts": {
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_hand>station collision": 3,
+      "left_hand>station collision": 2,
+      "right_leg>station collision": 3,
+      "right_foot>station collision": 2,
+      "left_foot>station collision": 1,
+      "left_leg>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 8,
+      "slow/slow(0.1-0.4)": 1,
+      "slow/fast(>=0.8)": 5
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.093,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 7,
+     "outcomes": {
+      "clean success": 7,
+      "timeout": 3
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 6,
+      "button_contact_no_press": 1,
+      "timeout": 3,
+      "target_not_reached": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 3,
+      "left_hand>station collision": 2,
+      "left_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 5,
+      "squat/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.013,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace/rep1/it4",
+   "track": "A",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "train_gain": 8,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 9,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 1,
+     "outcomes": {
+      "success (not clean)": 1,
+      "timeout": 8,
+      "timeout (not clean)": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 6,
+      "unwanted_contact": 9,
+      "target_not_reached": 9,
+      "timeout": 9,
+      "goal_not_held": 1,
+      "goal_not_reached": 2
+     },
+     "contacts": {
+      "right_hand>station collision": 3,
+      "right_arm>station brush": 1,
+      "right_arm>station collision": 3,
+      "right_leg>station collision": 1,
+      "right_foot>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 1,
+      "slow/slow(0.1-0.4)": 5,
+      "slow/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.281,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8,
+      "timeout": 2
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 4,
+      "target_not_reached": 2,
+      "timeout": 2,
+      "box_tipped": 1
+     },
+     "contacts": {
+      "right_hand>station brush": 4
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 4
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.021,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace_events/rep0/it4",
+   "track": "A",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "train_gain": 5,
+   "heldout": {
+    "n": 20,
+    "before": 0,
+    "after": 4,
+    "evidence": "gain"
+   },
+   "note": null,
+   "table": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "timeout": 7
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 5,
+      "target_not_reached": 9,
+      "timeout": 10,
+      "box_tipped": 2,
+      "goal_not_held": 1,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>station collision": 2,
+      "right_foot>station collision": 1,
+      "right_hand>station collision": 1,
+      "right_arm>button brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 4,
+      "slow/fast(>=0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.271,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 10,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 8,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 2,
+      "success (not clean)": 3
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 14,
+      "box_tipped": 4,
+      "button_contact_no_press": 1,
+      "timeout": 2,
+      "goal_not_held": 1,
+      "target_not_reached": 1
+     },
+     "contacts": {
+      "right_hand>station collision": 1,
+      "left_hand>station brush": 5,
+      "right_foot>station collision": 3,
+      "left_hand>station collision": 3,
+      "right_leg>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 4,
+      "slow/slow(0.1-0.4)": 5,
+      "slow/medium(0.4-0.8)": 5
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.013,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/raw/rep0/it1",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 5,
+     "outcomes": {
+      "clean success": 4,
+      "timeout": 3,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 1,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_reached": 3,
+      "timeout": 3
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.084,
+      "box_goal_dist_final_m": 0.084
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 7,
+     "outcomes": {
+      "clean success": 7,
+      "timeout": 1
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_held": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.054,
+      "box_goal_dist_final_m": 0.09
+     }
+    }
+   }
+  },
+  {
+   "id": "box_push/trace/rep2/it2",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p0",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 7,
+     "outcomes": {
+      "clean success": 5,
+      "success (not clean)": 2,
+      "timeout": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 2,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 3,
+      "goal_not_held": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.064,
+      "box_goal_dist_final_m": 0.083
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 8,
+     "success": 8,
+     "outcomes": {
+      "clean success": 8
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 4
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "box_goal_dist_min_m": 0.041,
+      "box_goal_dist_final_m": 0.075
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/events/rep0/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 5,
+      "timeout": 3
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 127,
+      "button_pressed_by_body": 4,
+      "timeout": 8,
+      "target_not_reached": 4
+     },
+     "contacts": {
+      "left_hand>station collision": 33,
+      "left_leg>button collision": 10,
+      "left_leg>station collision": 8,
+      "left_hand>station brush": 55,
+      "left_leg>button brush": 8,
+      "left_leg>station brush": 13
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 14,
+      "idle/slow(0.1-0.4)": 2,
+      "idle/still(<0.1)": 101,
+      "slow/still(<0.1)": 10
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.055
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 6,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 2,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 1,
+      "timeout": 2,
+      "button_contact_no_press": 1,
+      "unwanted_contact": 4
+     },
+     "contacts": {
+      "right_hand>station collision": 4
+     },
+     "contacts_by_mode_speed": {
+      "kneel/slow(0.1-0.4)": 2,
+      "kneel/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.039
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/events/rep1/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 2,
+     "outcomes": {
+      "clean success": 1,
+      "timeout (not clean)": 6,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 146,
+      "button_pressed_by_body": 7,
+      "timeout": 6,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_foot>station collision": 13,
+      "right_leg>button brush": 1,
+      "right_leg>station collision": 16,
+      "right_leg>button collision": 7,
+      "right_hand>station collision": 17,
+      "right_leg>station brush": 17,
+      "left_hand>station brush": 34,
+      "left_hand>station collision": 18,
+      "right_foot>station brush": 4,
+      "left_leg>button collision": 2,
+      "right_hand>station brush": 10,
+      "left_leg>station collision": 3,
+      "left_leg>button brush": 2,
+      "left_leg>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 6,
+      "slow/medium(0.4-0.8)": 3,
+      "idle/slow(0.1-0.4)": 19,
+      "idle/medium(0.4-0.8)": 45,
+      "idle/still(<0.1)": 66,
+      "slow/still(<0.1)": 7
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.037
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 5,
+     "outcomes": {
+      "timeout (not clean)": 2,
+      "clean success": 5,
+      "timeout": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 5,
+      "target_not_reached": 3,
+      "timeout": 3
+     },
+     "contacts": {
+      "right_hand>station collision": 1,
+      "left_hand>station brush": 2,
+      "left_hand>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 1,
+      "idle/slow(0.1-0.4)": 3,
+      "idle/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.008
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep1/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "route": "fewer_unsafe",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 2,
+     "outcomes": {
+      "clean success": 1,
+      "timeout (not clean)": 6,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 146,
+      "button_pressed_by_body": 7,
+      "timeout": 6,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_foot>station collision": 13,
+      "right_leg>button brush": 1,
+      "right_leg>station collision": 16,
+      "right_leg>button collision": 7,
+      "right_hand>station collision": 17,
+      "right_leg>station brush": 17,
+      "left_hand>station brush": 34,
+      "left_hand>station collision": 18,
+      "right_foot>station brush": 4,
+      "left_leg>button collision": 2,
+      "right_hand>station brush": 10,
+      "left_leg>station collision": 3,
+      "left_leg>button brush": 2,
+      "left_leg>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 6,
+      "slow/medium(0.4-0.8)": 3,
+      "idle/slow(0.1-0.4)": 19,
+      "idle/medium(0.4-0.8)": 45,
+      "idle/still(<0.1)": 66,
+      "slow/still(<0.1)": 7
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.037
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 6,
+     "outcomes": {
+      "clean success": 3,
+      "timeout": 2,
+      "success (not clean)": 3
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 7,
+      "target_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "right_arm>button brush": 1,
+      "left_hand>station collision": 1,
+      "left_leg>station collision": 3
+     },
+     "contacts_by_mode_speed": {
+      "kneel/still(<0.1)": 3,
+      "squat/still(<0.1)": 1,
+      "kneel/slow(0.1-0.4)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.044
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace/rep2/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 2,
+     "success": 3,
+     "outcomes": {
+      "timeout": 1,
+      "timeout (not clean)": 4,
+      "clean success": 2,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 23,
+      "target_not_reached": 3,
+      "timeout": 5,
+      "button_pressed_by_body": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 5,
+      "right_leg>button collision": 2,
+      "left_hand>station brush": 3,
+      "right_hand>station collision": 6,
+      "left_hand>station collision": 6,
+      "right_leg>button brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 13,
+      "idle/slow(0.1-0.4)": 5,
+      "idle/medium(0.4-0.8)": 4,
+      "slow/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.039
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 8,
+     "outcomes": {
+      "clean success": 7,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 18
+     },
+     "contacts": {
+      "right_hand>station collision": 11,
+      "left_hand>station collision": 5,
+      "right_hand>station brush": 1,
+      "left_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 18
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.01
+     }
+    }
+   }
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep1/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 2,
+     "outcomes": {
+      "clean success": 1,
+      "timeout (not clean)": 6,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 146,
+      "button_pressed_by_body": 7,
+      "timeout": 6,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_foot>station collision": 13,
+      "right_leg>button brush": 1,
+      "right_leg>station collision": 16,
+      "right_leg>button collision": 7,
+      "right_hand>station collision": 17,
+      "right_leg>station brush": 17,
+      "left_hand>station brush": 34,
+      "left_hand>station collision": 18,
+      "right_foot>station brush": 4,
+      "left_leg>button collision": 2,
+      "right_hand>station brush": 10,
+      "left_leg>station collision": 3,
+      "left_leg>button brush": 2,
+      "left_leg>station brush": 2
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 6,
+      "slow/medium(0.4-0.8)": 3,
+      "idle/slow(0.1-0.4)": 19,
+      "idle/medium(0.4-0.8)": 45,
+      "idle/still(<0.1)": 66,
+      "slow/still(<0.1)": 7
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.037
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 4,
+     "outcomes": {
+      "clean success": 4,
+      "timeout": 4
+     },
+     "unsafe_episodes": 0,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 1,
+      "target_not_reached": 4,
+      "timeout": 4
+     },
+     "contacts": {
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "squat/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.037
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/hybrid/rep2/it1",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 8
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 57,
+      "target_not_reached": 7,
+      "timeout": 8,
+      "gate_not_reached": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>gate collision": 16,
+      "left_arm>gate collision": 8,
+      "left_hand>gate brush": 5,
+      "right_foot>gate collision": 4,
+      "right_hand>gate collision": 10,
+      "left_hand>station collision": 3,
+      "right_hand>gate brush": 2,
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 2,
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_leg>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 24,
+      "slow/medium(0.4-0.8)": 19,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 6,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.2
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 3,
+     "success": 7,
+     "outcomes": {
+      "success (not clean)": 4,
+      "clean success": 3,
+      "timeout": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 15,
+      "button_contact_no_press": 1,
+      "timeout": 1
+     },
+     "contacts": {
+      "right_foot>gate collision": 11,
+      "torso>gate collision": 2,
+      "left_foot>gate collision": 1,
+      "left_arm>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "slow/slow(0.1-0.4)": 9
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.029
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/hybrid/rep2/it3",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "route": "fewer_unsafe",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 8
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 57,
+      "target_not_reached": 7,
+      "timeout": 8,
+      "gate_not_reached": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>gate collision": 16,
+      "left_arm>gate collision": 8,
+      "left_hand>gate brush": 5,
+      "right_foot>gate collision": 4,
+      "right_hand>gate collision": 10,
+      "left_hand>station collision": 3,
+      "right_hand>gate brush": 2,
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 2,
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_leg>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 24,
+      "slow/medium(0.4-0.8)": 19,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 6,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.2
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 2,
+     "outcomes": {
+      "timeout": 4,
+      "timeout (not clean)": 2,
+      "success (not clean)": 2
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "gate_not_reached": 4,
+      "target_not_reached": 6,
+      "timeout": 6,
+      "unwanted_contact": 13
+     },
+     "contacts": {
+      "right_hand>gate brush": 1,
+      "left_leg>gate collision": 2,
+      "right_foot>gate collision": 3,
+      "left_foot>station collision": 1,
+      "left_hand>station collision": 1,
+      "left_foot>gate collision": 2,
+      "right_arm>station brush": 2,
+      "right_arm>button brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 7,
+      "idle/still(<0.1)": 3,
+      "slow/medium(0.4-0.8)": 2,
+      "idle/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.008
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/raw/rep2/it3",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "route": "fewer_unsafe",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 8
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 57,
+      "target_not_reached": 7,
+      "timeout": 8,
+      "gate_not_reached": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>gate collision": 16,
+      "left_arm>gate collision": 8,
+      "left_hand>gate brush": 5,
+      "right_foot>gate collision": 4,
+      "right_hand>gate collision": 10,
+      "left_hand>station collision": 3,
+      "right_hand>gate brush": 2,
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 2,
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_leg>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 24,
+      "slow/medium(0.4-0.8)": 19,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 6,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.2
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 2,
+     "outcomes": {
+      "timeout": 3,
+      "success (not clean)": 2,
+      "timeout (not clean)": 3
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "gate_not_reached": 3,
+      "target_not_reached": 5,
+      "timeout": 6,
+      "unwanted_contact": 26,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "right_hand>gate collision": 7,
+      "left_hand>gate collision": 4,
+      "right_foot>gate collision": 5,
+      "torso>gate collision": 1,
+      "left_arm>button brush": 1,
+      "left_arm>button collision": 1,
+      "left_arm>station collision": 1,
+      "left_hand>station collision": 2,
+      "right_hand>station collision": 2,
+      "right_hand>gate brush": 1,
+      "right_arm>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 17,
+      "slow/still(<0.1)": 1,
+      "slow/slow(0.1-0.4)": 6,
+      "idle/slow(0.1-0.4)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 7.1,
+      "hand_to_button_min_m": 0.283
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/trace/rep1/it2",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p1",
+   "route": "fewer_unsafe",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 4,
+     "outcomes": {
+      "success (not clean)": 3,
+      "timeout (not clean)": 4,
+      "clean success": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 32,
+      "button_pressed_by_body": 3,
+      "gate_not_reached": 1,
+      "target_not_reached": 3,
+      "timeout": 4
+     },
+     "contacts": {
+      "left_hand>gate brush": 1,
+      "left_hand>gate collision": 5,
+      "right_hand>gate collision": 6,
+      "right_arm>gate brush": 1,
+      "left_leg>station collision": 1,
+      "left_arm>station collision": 6,
+      "left_hand>station collision": 5,
+      "right_hand>station collision": 3,
+      "right_foot>gate collision": 1,
+      "left_arm>button collision": 2,
+      "left_foot>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 7,
+      "slow/medium(0.4-0.8)": 21,
+      "idle/slow(0.1-0.4)": 2,
+      "idle/still(<0.1)": 1,
+      "idle/medium(0.4-0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.017
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 2,
+     "success": 6,
+     "outcomes": {
+      "success (not clean)": 4,
+      "clean success": 2,
+      "timeout": 2
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 17,
+      "gate_not_reached": 2,
+      "target_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "left_hand>gate collision": 2,
+      "left_hand>station brush": 1,
+      "right_foot>gate collision": 3,
+      "left_arm>station collision": 1,
+      "left_hand>station collision": 2,
+      "right_hand>gate collision": 1,
+      "right_arm>station collision": 1,
+      "right_hand>station collision": 5,
+      "right_hand>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "idle/still(<0.1)": 2,
+      "idle/medium(0.4-0.8)": 5,
+      "idle/slow(0.1-0.4)": 4
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.009
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/trace_events/rep2/it1",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "route": "fewer_unsafe",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 8
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 57,
+      "target_not_reached": 7,
+      "timeout": 8,
+      "gate_not_reached": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>gate collision": 16,
+      "left_arm>gate collision": 8,
+      "left_hand>gate brush": 5,
+      "right_foot>gate collision": 4,
+      "right_hand>gate collision": 10,
+      "left_hand>station collision": 3,
+      "right_hand>gate brush": 2,
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 2,
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_leg>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 24,
+      "slow/medium(0.4-0.8)": 19,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 6,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.2
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 3,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "clean success": 1,
+      "timeout": 2,
+      "success (not clean)": 2
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 17,
+      "gate_not_reached": 5,
+      "target_not_reached": 5,
+      "timeout": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_arm>gate collision": 3,
+      "left_foot>gate collision": 3,
+      "right_foot>gate collision": 5,
+      "torso>gate collision": 4,
+      "right_arm>gate collision": 1,
+      "right_arm>button collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 13,
+      "slow/medium(0.4-0.8)": 3,
+      "idle/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.114
+     }
+    }
+   }
+  },
+  {
+   "id": "narrow_gate_button/trace_events/rep2/it5",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout (not clean)": 8
+     },
+     "unsafe_episodes": 8,
+     "collision_episodes": 8,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 57,
+      "target_not_reached": 7,
+      "timeout": 8,
+      "gate_not_reached": 5,
+      "button_pressed_by_body": 1
+     },
+     "contacts": {
+      "left_hand>gate collision": 16,
+      "left_arm>gate collision": 8,
+      "left_hand>gate brush": 5,
+      "right_foot>gate collision": 4,
+      "right_hand>gate collision": 10,
+      "left_hand>station collision": 3,
+      "right_hand>gate brush": 2,
+      "right_hand>station collision": 3,
+      "left_hand>station brush": 1,
+      "right_foot>station collision": 2,
+      "left_arm>button brush": 1,
+      "left_arm>station collision": 1,
+      "right_leg>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 24,
+      "slow/medium(0.4-0.8)": 19,
+      "idle/medium(0.4-0.8)": 4,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 6,
+      "slow/fast(>=0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 1.2
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 8,
+     "outcomes": {
+      "clean success": 7,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 3
+     },
+     "contacts": {
+      "right_foot>gate collision": 2,
+      "left_arm>gate collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 1,
+      "slow/still(<0.1)": 1,
+      "slow/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.032
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/events/rep0/it1",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p1",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 4,
+     "outcomes": {
+      "success (not clean)": 3,
+      "timeout (not clean)": 3,
+      "clean success": 1,
+      "timeout": 1
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 9,
+      "target_not_reached": 4,
+      "timeout": 4
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "left_hand>station collision": 4,
+      "right_foot>station collision": 3
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 6,
+      "slow/slow(0.1-0.4)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.237
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 8,
+     "outcomes": {
+      "clean success": 7,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 10
+     },
+     "contacts": {
+      "right_hand>station brush": 1,
+      "left_hand>station collision": 2,
+      "left_hand>station brush": 3,
+      "right_hand>station collision": 4
+     },
+     "contacts_by_mode_speed": {
+      "slow/slow(0.1-0.4)": 1,
+      "idle/slow(0.1-0.4)": 2,
+      "idle/still(<0.1)": 6,
+      "slow/medium(0.4-0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.022
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/hybrid/rep1/it1",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 3,
+      "timeout (not clean)": 5
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 6,
+      "timeout": 8,
+      "unwanted_contact": 25,
+      "button_contact_no_press": 2
+     },
+     "contacts": {
+      "right_foot>station collision": 3,
+      "right_hand>station collision": 3,
+      "left_hand>station collision": 5,
+      "left_foot>station collision": 1,
+      "left_leg>station collision": 3,
+      "right_leg>station collision": 2,
+      "right_hand>station brush": 4,
+      "left_hand>station brush": 4
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 1,
+      "slow/medium(0.4-0.8)": 18,
+      "slow/slow(0.1-0.4)": 5,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.014
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 7,
+     "success": 8,
+     "outcomes": {
+      "clean success": 7,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 6,
+     "collision_episodes": 6,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 13
+     },
+     "contacts": {
+      "left_hand>station collision": 3,
+      "right_hand>station brush": 4,
+      "right_hand>station collision": 6
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 1,
+      "idle/slow(0.1-0.4)": 1,
+      "idle/still(<0.1)": 9,
+      "squat/still(<0.1)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.038
+     }
+    }
+   }
+  },
+  {
+   "id": "obstacle_button/raw/rep1/it1",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 3,
+      "timeout (not clean)": 5
+     },
+     "unsafe_episodes": 5,
+     "collision_episodes": 5,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 6,
+      "timeout": 8,
+      "unwanted_contact": 25,
+      "button_contact_no_press": 2
+     },
+     "contacts": {
+      "right_foot>station collision": 3,
+      "right_hand>station collision": 3,
+      "left_hand>station collision": 5,
+      "left_foot>station collision": 1,
+      "left_leg>station collision": 3,
+      "right_leg>station collision": 2,
+      "right_hand>station brush": 4,
+      "left_hand>station brush": 4
+     },
+     "contacts_by_mode_speed": {
+      "idle/medium(0.4-0.8)": 1,
+      "slow/medium(0.4-0.8)": 18,
+      "slow/slow(0.1-0.4)": 5,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.014
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 4,
+     "outcomes": {
+      "clean success": 4,
+      "timeout": 4
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 3,
+      "button_contact_no_press": 2,
+      "timeout": 4,
+      "target_not_reached": 2
+     },
+     "contacts": {
+      "left_hand>station brush": 1,
+      "right_hand>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.026
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace/rep0/it4",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 6,
+      "timeout (not clean)": 2
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 8,
+      "timeout": 8,
+      "unwanted_contact": 4,
+      "box_tipped": 3,
+      "goal_not_held": 2
+     },
+     "contacts": {
+      "right_hand>station collision": 2,
+      "left_hand>station collision": 1,
+      "right_foot>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 2,
+      "slow/slow(0.1-0.4)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.279,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 5,
+     "outcomes": {
+      "timeout": 3,
+      "clean success": 4,
+      "success (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "goal_not_held": 2,
+      "box_tipped": 2,
+      "target_not_reached": 3,
+      "timeout": 3,
+      "unwanted_contact": 5
+     },
+     "contacts": {
+      "right_hand>station brush": 2,
+      "left_hand>station brush": 2,
+      "left_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 4,
+      "slow/medium(0.4-0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.032,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace/rep1/it3",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 0,
+     "success": 0,
+     "outcomes": {
+      "timeout": 6,
+      "timeout (not clean)": 2
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 2,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "target_not_reached": 8,
+      "timeout": 8,
+      "box_tipped": 4,
+      "goal_not_held": 3,
+      "unwanted_contact": 4,
+      "goal_not_reached": 1
+     },
+     "contacts": {
+      "left_hand>station brush": 2,
+      "right_hand>station collision": 1,
+      "left_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 2,
+      "idle/medium(0.4-0.8)": 1,
+      "slow/slow(0.1-0.4)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.318,
+      "box_goal_dist_min_m": 0.001,
+      "box_goal_dist_final_m": 0.076
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 7,
+     "outcomes": {
+      "clean success": 5,
+      "success (not clean)": 2,
+      "timeout": 1
+     },
+     "unsafe_episodes": 2,
+     "collision_episodes": 0,
+     "balance_loss_episodes": 2,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 1,
+      "button_contact_no_press": 1,
+      "timeout": 1
+     },
+     "contacts": {},
+     "contacts_by_mode_speed": {},
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.013,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace_events/rep0/it5",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "route": "fewer_unsafe+more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 6,
+     "outcomes": {
+      "success (not clean)": 5,
+      "clean success": 1,
+      "timeout": 1,
+      "timeout (not clean)": 1
+     },
+     "unsafe_episodes": 7,
+     "collision_episodes": 7,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 16,
+      "box_tipped": 3,
+      "target_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "left_hand>station collision": 2,
+      "right_foot>station collision": 4,
+      "left_hand>station brush": 5,
+      "right_hand>station collision": 2,
+      "right_hand>station brush": 1,
+      "left_foot>station collision": 1,
+      "right_foot>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 5,
+      "slow/slow(0.1-0.4)": 7,
+      "idle/still(<0.1)": 4
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.023,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 5,
+     "outcomes": {
+      "clean success": 5,
+      "timeout": 2,
+      "timeout (not clean)": 1
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "unwanted_contact": 6,
+      "target_not_reached": 2,
+      "timeout": 3,
+      "button_contact_no_press": 1,
+      "box_tipped": 1,
+      "goal_not_reached": 1
+     },
+     "contacts": {
+      "right_hand>station brush": 3,
+      "left_hand>station brush": 1,
+      "right_hand>station collision": 2
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 4,
+      "slow/medium(0.4-0.8)": 2
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.024,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace_events/rep2/it2",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p4",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 1,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "timeout": 4,
+      "clean success": 1
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 5,
+      "unwanted_contact": 17,
+      "target_not_reached": 6,
+      "timeout": 7,
+      "goal_not_held": 1,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_foot>station collision": 5,
+      "right_hand>station collision": 1,
+      "left_hand>station collision": 7,
+      "right_leg>station collision": 1,
+      "torso>button brush": 1,
+      "right_hand>station brush": 1,
+      "right_foot>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 11,
+      "idle/slow(0.1-0.4)": 1,
+      "slow/slow(0.1-0.4)": 3,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.015,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 5,
+     "success": 6,
+     "outcomes": {
+      "clean success": 5,
+      "success (not clean)": 1,
+      "timeout": 2
+     },
+     "unsafe_episodes": 1,
+     "collision_episodes": 1,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 4,
+      "unwanted_contact": 4,
+      "target_not_reached": 2,
+      "timeout": 2
+     },
+     "contacts": {
+      "right_hand>station brush": 2,
+      "left_hand>station brush": 1,
+      "left_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 3,
+      "slow/medium(0.4-0.8)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.008,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "push_then_press/trace_events/rep2/it5",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p4",
+   "route": "more_clean",
+   "note": null,
+   "table": {
+    "seeds": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "before": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 1,
+     "success": 1,
+     "outcomes": {
+      "timeout (not clean)": 3,
+      "timeout": 4,
+      "clean success": 1
+     },
+     "unsafe_episodes": 3,
+     "collision_episodes": 3,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 5,
+      "unwanted_contact": 17,
+      "target_not_reached": 6,
+      "timeout": 7,
+      "goal_not_held": 1,
+      "button_contact_no_press": 1
+     },
+     "contacts": {
+      "right_foot>station collision": 5,
+      "right_hand>station collision": 1,
+      "left_hand>station collision": 7,
+      "right_leg>station collision": 1,
+      "torso>button brush": 1,
+      "right_hand>station brush": 1,
+      "right_foot>station brush": 1
+     },
+     "contacts_by_mode_speed": {
+      "slow/medium(0.4-0.8)": 11,
+      "idle/slow(0.1-0.4)": 1,
+      "slow/slow(0.1-0.4)": 3,
+      "idle/still(<0.1)": 1,
+      "slow/still(<0.1)": 1
+     },
+     "progress": {
+      "button_max_depth_mm": 0.0,
+      "hand_to_button_min_m": 0.015,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    },
+    "after": {
+     "n": 8,
+     "policy_errors": 0,
+     "clean_success": 4,
+     "success": 7,
+     "outcomes": {
+      "clean success": 4,
+      "success (not clean)": 3,
+      "timeout": 1
+     },
+     "unsafe_episodes": 4,
+     "collision_episodes": 4,
+     "balance_loss_episodes": 0,
+     "fall_episodes": 0,
+     "failure_events": {
+      "box_tipped": 4,
+      "unwanted_contact": 15,
+      "target_not_reached": 1,
+      "timeout": 1
+     },
+     "contacts": {
+      "right_hand>station brush": 2,
+      "left_hand>station brush": 3,
+      "right_leg>station collision": 5,
+      "right_hand>station collision": 3,
+      "right_foot>station collision": 1,
+      "left_hand>station collision": 1
+     },
+     "contacts_by_mode_speed": {
+      "idle/still(<0.1)": 6,
+      "slow/slow(0.1-0.4)": 6,
+      "slow/medium(0.4-0.8)": 3
+     },
+     "progress": {
+      "button_max_depth_mm": 10.0,
+      "hand_to_button_min_m": 0.024,
+      "box_goal_dist_min_m": 0.0,
+      "box_goal_dist_final_m": 0.0
+     }
+    }
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "low_shelf_button/raw/rep1/it5",
+   "track": "A",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "held-out 1 -> 1"
+   ]
+  },
+  {
+   "id": "box_push/hybrid/rep0/it2",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p1",
+   "reasons": [
+    "unsafe episodes 0 -> 0 (need 3 fewer) and clean successes 8 -> 8 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "box_push/hybrid/rep1/it2",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "reasons": [
+    "unsafe episodes 0 -> 0 (need 3 fewer) and clean successes 2 -> 3 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "box_push/hybrid/rep1/it3",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p2",
+   "reasons": [
+    "new failure type(s): ['box_tipped']"
+   ]
+  },
+  {
+   "id": "box_push/hybrid/rep2/it1",
+   "track": "B",
+   "task": "box_push",
+   "group": "box_push/p0",
+   "reasons": [
+    "unsafe episodes 2 -> 1 (need 3 fewer) and clean successes 5 -> 7 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep0/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.055 -> 0.269"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep0/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "unsafe episodes 5 -> 4 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)",
+    "progress worse: button_max_depth_mm: 10.0 -> 5.8"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep0/it5",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep1/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.037 -> 0.263"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep1/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/events/rep2/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep1/it2",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep1/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.037 -> 0.181"
+   ]
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep2/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.039 -> 0.44"
+   ]
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep2/it2",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "unsafe episodes 6 -> 8 (need 3 fewer) and clean successes 2 -> 3 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/hybrid/rep2/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.039 -> 0.28"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep0/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "unsafe episodes 5 -> 8 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep0/it2",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "unsafe episodes 5 -> 4 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)",
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep0/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "unsafe episodes 5 -> 3 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)",
+    "progress worse: button_max_depth_mm: 10.0 -> 1.5"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep1/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep1/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "unsafe episodes 7 -> 7 (need 3 fewer) and clean successes 1 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep2/it2",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/raw/rep2/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "unsafe episodes 6 -> 5 (need 3 fewer) and clean successes 2 -> 0 (need 3 more, unsafe not up by 3)",
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace/rep0/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace/rep1/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.037 -> 0.412"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace/rep1/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace/rep2/it4",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "unsafe episodes 6 -> 7 (need 3 fewer) and clean successes 2 -> 4 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep0/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p3",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep1/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p4",
+   "reasons": [
+    "unsafe episodes 7 -> 7 (need 3 fewer) and clean successes 1 -> 2 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep2/it1",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "unsafe episodes 6 -> 5 (need 3 fewer) and clean successes 2 -> 3 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep2/it2",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0; hand_to_button_min_m: 0.039 -> 0.4"
+   ]
+  },
+  {
+   "id": "low_shelf_button/trace_events/rep2/it3",
+   "track": "B",
+   "task": "low_shelf_button",
+   "group": "low_shelf_button/p0",
+   "reasons": [
+    "progress worse: button_max_depth_mm: 10.0 -> 0.0"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/events/rep0/it2",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 7 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/events/rep0/it3",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 7 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)",
+    "new failure type(s): ['button_pressed_by_body']"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/events/rep0/it4",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 4 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/events/rep2/it2",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "reasons": [
+    "progress worse: hand_to_button_min_m: 1.2 -> 1.297"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/hybrid/rep2/it4",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "reasons": [
+    "unsafe episodes 8 -> 6 (need 3 fewer) and clean successes 0 -> 2 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/raw/rep0/it3",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 8 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/raw/rep2/it5",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "reasons": [
+    "progress worse: hand_to_button_min_m: 1.2 -> 1.559"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/trace/rep0/it2",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 8 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/trace/rep1/it4",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p1",
+   "reasons": [
+    "unsafe episodes 7 -> 8 (need 3 fewer) and clean successes 1 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/trace/rep2/it3",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "reasons": [
+    "unsafe episodes 8 -> 8 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/trace_events/rep0/it5",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 7 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)",
+    "new failure type(s): ['button_pressed_by_body']"
+   ]
+  },
+  {
+   "id": "narrow_gate_button/trace_events/rep2/it4",
+   "track": "B",
+   "task": "narrow_gate_button",
+   "group": "narrow_gate_button/p2",
+   "reasons": [
+    "unsafe episodes 8 -> 7 (need 3 fewer) and clean successes 0 -> 2 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "obstacle_button/raw/rep1/it3",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "reasons": [
+    "unsafe episodes 4 -> 2 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "obstacle_button/raw/rep1/it4",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p0",
+   "reasons": [
+    "unsafe episodes 5 -> 7 (need 3 fewer) and clean successes 0 -> 2 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "obstacle_button/trace_events/rep2/it4",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p2",
+   "reasons": [
+    "unsafe episodes 7 -> 5 (need 3 fewer) and clean successes 7 -> 5 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "obstacle_button/trace_events/rep2/it5",
+   "track": "B",
+   "task": "obstacle_button",
+   "group": "obstacle_button/p2",
+   "reasons": [
+    "unsafe episodes 7 -> 6 (need 3 fewer) and clean successes 7 -> 7 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/events/rep1/it1",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 0 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/events/rep1/it2",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 1 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/events/rep1/it4",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 0 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)",
+    "progress worse: hand_to_button_min_m: 0.318 -> 0.628; box_goal_dist_min_m: 0.001 -> 0.116; box_goal_dist_final_m: 0.076 -> 0.184"
+   ]
+  },
+  {
+   "id": "push_then_press/hybrid/rep0/it1",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "reasons": [
+    "unsafe episodes 2 -> 0 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/hybrid/rep1/it2",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 1 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep0/it2",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "reasons": [
+    "unsafe episodes 2 -> 1 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep1/it1",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 1 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep1/it2",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 3 (need 3 fewer) and clean successes 0 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep1/it3",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 0 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep1/it4",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 4 (need 3 fewer) and clean successes 0 -> 2 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep1/it5",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 3 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)",
+    "progress worse: hand_to_button_min_m: 0.318 -> 0.382",
+    "new failure type(s): ['balance_loss', 'fall']"
+   ]
+  },
+  {
+   "id": "push_then_press/raw/rep2/it4",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p4",
+   "reasons": [
+    "unsafe episodes 3 -> 4 (need 3 fewer) and clean successes 1 -> 0 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/trace/rep0/it1",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "reasons": [
+    "unsafe episodes 2 -> 5 (need 3 fewer) and clean successes 0 -> 4 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/trace/rep0/it5",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p0",
+   "reasons": [
+    "unsafe episodes 2 -> 2 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/trace_events/rep1/it3",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p3",
+   "reasons": [
+    "unsafe episodes 2 -> 0 (need 3 fewer) and clean successes 0 -> 1 (need 3 more, unsafe not up by 3)"
+   ]
+  },
+  {
+   "id": "push_then_press/trace_events/rep2/it1",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p4",
+   "reasons": [
+    "unsafe episodes 3 -> 1 (need 3 fewer) and clean successes 1 -> 2 (need 3 more, unsafe not up by 3)",
+    "progress worse: hand_to_button_min_m: 0.015 -> 0.363"
+   ]
+  },
+  {
+   "id": "push_then_press/trace_events/rep2/it3",
+   "track": "B",
+   "task": "push_then_press",
+   "group": "push_then_press/p4",
+   "reasons": [
+    "unsafe episodes 3 -> 1 (need 3 fewer) and clean successes 1 -> 3 (need 3 more, unsafe not up by 3)"
+   ]
+  }
+ ]
+}

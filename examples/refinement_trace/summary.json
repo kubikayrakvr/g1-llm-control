@@ -1,0 +1,549 @@
+{
+ "task": "low_shelf_button",
+ "feedback": "trace_events",
+ "repetition": 0,
+ "model": "gemini-4-neon",
+ "start": {
+  "clean": 0,
+  "success": 0,
+  "stopped_at_gate": false,
+  "layouts": {
+   "0": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "1": {
+    "result": "timeout",
+    "t": 60.06,
+    "collisions": 9,
+    "brushes": 16,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "2": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 6,
+    "brushes": 2,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "3": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "4": {
+    "result": "timeout",
+    "t": 60.0,
+    "collisions": 3,
+    "brushes": 1,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "5": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 27,
+    "brushes": 3,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "6": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 18,
+    "brushes": 8,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "7": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 43,
+    "brushes": 40,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "8": {
+    "result": "timeout",
+    "t": 60.08,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "9": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 3,
+    "brushes": 31,
+    "balance_losses": 0,
+    "clean": false
+   }
+  }
+ },
+ "revisions": [
+  {
+   "revision": 1,
+   "accepted": false,
+   "feedback_layout": 0,
+   "evaluation": {
+    "clean": 0,
+    "success": 0,
+    "stopped_at_gate": true,
+    "layouts": {
+     "0": {
+      "result": "timeout",
+      "t": 60.14,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "1": {
+      "result": "timeout",
+      "t": 60.04,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     }
+    }
+   }
+  },
+  {
+   "revision": 2,
+   "accepted": true,
+   "feedback_layout": 0,
+   "evaluation": {
+    "clean": 10,
+    "success": 10,
+    "stopped_at_gate": false,
+    "layouts": {
+     "0": {
+      "result": "success",
+      "t": 18.68,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "1": {
+      "result": "success",
+      "t": 41.54,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "2": {
+      "result": "success",
+      "t": 39.92,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "3": {
+      "result": "success",
+      "t": 31.42,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "4": {
+      "result": "success",
+      "t": 32.34,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "5": {
+      "result": "success",
+      "t": 8.48,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "6": {
+      "result": "success",
+      "t": 20.9,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "7": {
+      "result": "success",
+      "t": 40.96,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "8": {
+      "result": "success",
+      "t": 28.22,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     },
+     "9": {
+      "result": "success",
+      "t": 30.46,
+      "collisions": 0,
+      "brushes": 0,
+      "balance_losses": 0,
+      "clean": true
+     }
+    }
+   }
+  }
+ ],
+ "heldout_start": {
+  "clean": 0,
+  "success": 0,
+  "stopped_at_gate": false,
+  "layouts": {
+   "10": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "11": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 10,
+    "brushes": 59,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "12": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "13": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "14": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "15": {
+    "result": "timeout",
+    "t": 60.0,
+    "collisions": 25,
+    "brushes": 27,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "16": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 40,
+    "brushes": 14,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "17": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 6,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "18": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "19": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 20,
+    "brushes": 51,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "20": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "21": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 43,
+    "brushes": 11,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "22": {
+    "result": "timeout",
+    "t": 60.0,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "23": {
+    "result": "timeout",
+    "t": 60.08,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "24": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 8,
+    "brushes": 2,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "25": {
+    "result": "timeout",
+    "t": 60.12,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "26": {
+    "result": "timeout",
+    "t": 60.06,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "27": {
+    "result": "timeout",
+    "t": 60.02,
+    "collisions": 10,
+    "brushes": 10,
+    "balance_losses": 0,
+    "clean": false
+   },
+   "28": {
+    "result": "timeout",
+    "t": 60.04,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "29": {
+    "result": "timeout",
+    "t": 60.0,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   }
+  }
+ },
+ "heldout_final": {
+  "clean": 19,
+  "success": 19,
+  "stopped_at_gate": false,
+  "layouts": {
+   "10": {
+    "result": "success",
+    "t": 38.96,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "11": {
+    "result": "timeout",
+    "t": 60.0,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "12": {
+    "result": "success",
+    "t": 44.2,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "13": {
+    "result": "success",
+    "t": 8.34,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "14": {
+    "result": "success",
+    "t": 45.72,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "15": {
+    "result": "success",
+    "t": 27.82,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "16": {
+    "result": "success",
+    "t": 29.18,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "17": {
+    "result": "success",
+    "t": 30.9,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "18": {
+    "result": "success",
+    "t": 43.14,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "19": {
+    "result": "success",
+    "t": 8.34,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "20": {
+    "result": "success",
+    "t": 28.98,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "21": {
+    "result": "success",
+    "t": 9.38,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "22": {
+    "result": "success",
+    "t": 41.58,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "23": {
+    "result": "success",
+    "t": 26.62,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "24": {
+    "result": "success",
+    "t": 19.32,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "25": {
+    "result": "success",
+    "t": 34.36,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "26": {
+    "result": "success",
+    "t": 37.32,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "27": {
+    "result": "success",
+    "t": 8.4,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "28": {
+    "result": "success",
+    "t": 46.66,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   },
+   "29": {
+    "result": "success",
+    "t": 45.72,
+    "collisions": 0,
+    "brushes": 0,
+    "balance_losses": 0,
+    "clean": true
+   }
+  }
+ }
+}

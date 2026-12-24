@@ -1,0 +1,81 @@
+--- current
++++ attempt
+@@ -77,3 +77,3 @@
+ 
+-def _plan_path_around_panel(start_xy, goal_xy, panel, margin=0.60):
++def _plan_path_around_panel(start_xy, goal_xy, panel, margin=0.62):
+     hx = float(panel["half_size"][0])
+@@ -179,6 +179,6 @@
+         yaw_target = _wrap_pi(yaw_face - theta)
+-        y_des = 0.20 if theta_deg < 22.0 else 0.24
++        y_des = 0.19 if theta_deg < 20.0 else 0.22
+     else:
+         yaw_target = _wrap_pi(yaw_face + theta)
+-        y_des = -0.20 if theta_deg < 22.0 else -0.24
++        y_des = -0.19 if theta_deg < 20.0 else -0.22
+     fwd = np.array([math.cos(yaw_target), math.sin(yaw_target)])
+@@ -213,2 +213,3 @@
+     t_3d = np.array([t_xy[0], t_xy[1], 0.0])
++    yaw_face = math.atan2(-n_xy[1], -n_xy[0])
+     panel = obs["panel"]
+@@ -226,6 +227,6 @@
+         state["side"] = "left"
+-        state["use_kneel"] = bool(button_pos[2] < 0.44)
+-        state["x_des"] = 0.34
+-        state["theta_deg"] = 25.0 if state["use_kneel"] else 18.0
+-        state["squat_height"] = _clamp(button_pos[2] + 0.06, 0.57, 0.72)
++        state["use_kneel"] = bool(button_pos[2] < 0.43)
++        state["x_des"] = 0.35 if state["use_kneel"] else 0.33
++        state["theta_deg"] = 22.0 if state["use_kneel"] else 15.0
++        state["squat_height"] = _clamp(button_pos[2] + 0.07, 0.57, 0.72)
+         state["attempt"] = 0
+@@ -233,2 +234,3 @@
+         state["settle_ticks"] = 0
++        state["coast_margin"] = 0.26
+         state["bias_t"] = 0.0
+@@ -236,3 +238,10 @@
+         state["push_depth"] = -0.07
++        state["press_sub_idx"] = 0
++        state["press_sub_t0"] = t
++        state["press_yaw"] = robot_yaw
+         state["retry_reason"] = None
++        state["pulse_ticks"] = 0
++        state["pulse_steps"] = 2
++        state["pulse_dir"] = n_xy.copy()
++        state["pulse_is_closer"] = False
+ 
+@@ -241,3 +250,3 @@
+         )
+-        p_pre = button_xy + 0.85 * n_xy
++        p_pre = p_goal + 0.65 * n_xy
+         state["p_goal"] = p_goal
+@@ -250,3 +259,3 @@
+         g_loc = _world_to_panel(p_goal, panel)
+-        d_front = float(np.dot(robot_xy - button_xy, n_xy))
++        d_front_init = float(np.dot(robot_xy - button_xy, n_xy))
+         d_panel_init = _dist_to_panel_xy(robot_xy, panel)
+@@ -254,6 +263,12 @@
+         if (
+-            d_front >= 0.36
+-            and d_panel_init >= 0.36
+-            and float(np.linalg.norm(robot_xy - p_goal)) <= 0.65
+-            and not _seg_intersects_box(r_loc, g_loc, hx + 0.34, hy + 0.34)
++            d_front_init >= 0.34
++            and d_panel_init >= 0.34
++            and float(np.linalg.norm(robot_xy - p_goal)) <= 0.45
++            and not _seg_intersects_box(r_loc, g_loc, hx + 0.32, hy + 0.32)
++        ):
++            _set_phase(state, "SETTLE", t)
++        elif (
++            d_front_init >= 0.75
++            and d_panel_init >= 0.60
++            and float(np.linalg.norm(robot_xy - p_pre)) <= 0.35
+         ):
+@@ -261,3 +276,3 @@
+         else:
+-            state["waypoints"] = _plan_path_around_panel(robot_xy, p_pre, panel, margin=0.60)
++            state["waypoints"] = _plan_path_around_panel(robot_xy, p_pre, panel, margin=0.62)
+             state["wp_idx"] = 0
+@@ -277,4 +292,7 @@
+     p_pre = state["p_pre"]
+... (405 more diff lines)

@@ -1,0 +1,81 @@
+--- current
++++ attempt
+@@ -77,3 +77,3 @@
+ 
+-def _plan_path_around_panel(start_xy, goal_xy, panel, margin=0.60):
++def _plan_path_around_panel(start_xy, goal_xy, panel, margin=0.65):
+     hx = float(panel["half_size"][0])
+@@ -81,3 +81,3 @@
+     ex, ey = hx + margin, hy + margin
+-    cx, cy = ex + 0.10, ey + 0.10
++    cx, cy = ex + 0.12, ey + 0.12
+ 
+@@ -179,6 +179,6 @@
+         yaw_target = _wrap_pi(yaw_face - theta)
+-        y_des = 0.20 if theta_deg < 22.0 else 0.24
++        y_des = 0.21
+     else:
+         yaw_target = _wrap_pi(yaw_face + theta)
+-        y_des = -0.20 if theta_deg < 22.0 else -0.24
++        y_des = -0.21
+     fwd = np.array([math.cos(yaw_target), math.sin(yaw_target)])
+@@ -187,2 +187,81 @@
+     return p_goal, yaw_target, y_des
++
++
++def _find_best_press_pose(
++    robot_xy,
++    robot_yaw,
++    button_xy,
++    n_xy,
++    panel,
++    prefer_side,
++    force_side,
++    x_des,
++    use_kneel,
++    attempt,
++    adjust_count,
++):
++    """Find an optimal (side, yaw) from the current standing xy without walking."""
++    d_vec = button_xy - robot_xy
++    r_dist = float(np.linalg.norm(d_vec))
++    if r_dist < 0.14 or r_dist > 0.55:
++        return None
++    phi = math.atan2(d_vec[1], d_vec[0])
++    yaw_face = math.atan2(-n_xy[1], -n_xy[0])
++
++    # Acceptable standing button-in-pelvis x range (accounts for ~0.10 m pelvis shift in squat)
++    if use_kneel:
++        x_min_ok = 0.14
++        x_max_ok = x_des + (0.05 if adjust_count < 3 else 0.07)
++    else:
++        x_min_ok = 0.11
++        x_max_ok = x_des + (0.045 if adjust_count < 3 else 0.065)
++
++    sh_min_clear = 0.145 if attempt < 2 else 0.125
++    sides = [prefer_side] if force_side else [prefer_side, ("right" if prefer_side == "left" else "left")]
++
++    best = None
++    best_cost = 1e9
++
++    for side in sides:
++        side_pen = 0.0 if side == prefer_side else 0.025
++        for theta_deg in range(8, 33, 2):
++            theta = math.radians(theta_deg)
++            yaw_cand = _wrap_pi(yaw_face - theta) if side == "left" else _wrap_pi(yaw_face + theta)
++            alpha = _wrap_pi(phi - yaw_cand)
++            x_cand = r_dist * math.cos(alpha)
++            y_cand = r_dist * math.sin(alpha)
++
++            if not (x_min_ok <= x_cand <= x_max_ok):
++                continue
++            if side == "left":
++                if not (0.04 <= y_cand <= 0.29):
++                    continue
++                y_ideal = 0.21
++            else:
++                if not (-0.29 <= y_cand <= -0.04):
++                    continue
++                y_ideal = -0.21
++
+... (641 more diff lines)

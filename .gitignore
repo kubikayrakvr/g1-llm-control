@@ -1,0 +1,27 @@
+# secrets
+keys/
+*.pem
+*.key
+.env*
+project-*.json
+# run data: everything under experiments/ except the frozen memory, the plan and the start policies
+experiments/*
+!experiments/as3_memory/
+experiments/as3_memory/*
+!experiments/as3_memory/memory_*.md
+!experiments/as3_memory/memory_*.json
+!experiments/as3_memory/hashes.json
+!experiments/as3_memory/build/
+!experiments/as2_neon/
+experiments/as2_neon/*
+!experiments/as2_neon/plan.example.json
+!experiments/as2_start_policies/
+*.json.gz
+*.jsonl
+*.log
+# separate repository
+src/GR00T-WholeBodyControl/
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
